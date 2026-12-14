@@ -1,0 +1,4 @@
+........................................................................ [ 75%]
+.......................                                                  [100%]
+- generated xml file: C:\Users\osman\Desktop\Software Testing Project\wt-r2\mutation\logs\r2_expanded_before_tests_verify_osman_M45.xml -
+95 passed in 0.11s

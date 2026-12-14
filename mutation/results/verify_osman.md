@@ -35,14 +35,17 @@ For the report, the consistent figure with M14 excluded is **2/18 = 11.1%** for 
 
 ## Round 2
 
-- run after PR #19 was merged into this branch (final suite: 102 tests, `102 passed`), same Windows machine
-- command: `python mutation/run_mutants.py --suite expanded --round 2 --mutants mutation/mutants_round2.json --label after_tests_verify_osman`
-- result: `r2_expanded_after_tests_verify_osman.md/.csv`
+- same Windows machine; after-tests run on this branch after PR #19 was merged (final suite: 102 tests, `102 passed`)
+- command (after tests): `python mutation/run_mutants.py --suite expanded --round 2 --mutants mutation/mutants_round2.json --label after_tests_verify_osman`
+- results: `r2_expanded_before_tests_verify_osman.md/.csv`, `r2_expanded_after_tests_verify_osman.md/.csv`
 
-| Suite | Hayrunisa (`r2_expanded_after_tests`) | Osman (verify) | Same outcome | Same killing tests |
+| Suite | Hayrunisa | Osman (verify) | Same outcome | Same killing tests |
 |---|---|---|---|---|
-| Expanded + error-message tests (102) | killed 35 -> 35/35 = 100.0% | killed 35 -> 35/35 = 100.0% | 35/35 | 35/35 |
+| Expanded, before new tests (95), commit `12be238` (`r2_expanded`) | killed 28, survived 7 (M39-M45) -> 28/35 = 80.0% | killed 28, survived 7 (M39-M45) -> 28/35 = 80.0% | 35/35 | 35/35 |
+| Expanded + error-message tests (102) (`r2_expanded_after_tests`) | killed 35 -> 35/35 = 100.0% | killed 35 -> 35/35 = 100.0% | 35/35 | 35/35 |
 
-The intermediate round-2 result before the new tests (28/35, M39-M45 surviving) cannot be re-run on main any more,
-because `tests/test_error_messages.py` is now part of the suite; it was checked earlier with an independent dry run
-of the frozen list on the 95-test suite, which gave the same 28/35 with the same seven survivors.
+The "before new tests" run was reproduced at commit `12be238` (the round-2 commit before
+`tests/test_error_messages.py` was added; unmutated suite 95 passed) in a temporary git worktree:
+`git worktree add ..\wt-r2 12be238`, then
+`python mutation/run_mutants.py --suite expanded --round 2 --mutants mutation/mutants_round2.json --label before_tests_verify_osman`.
+Result files: `r2_expanded_before_tests_verify_osman.md/.csv` and the matching logs; the worktree was removed afterwards.

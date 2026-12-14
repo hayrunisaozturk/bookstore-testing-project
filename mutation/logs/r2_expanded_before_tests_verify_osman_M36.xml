@@ -1,0 +1,736 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="21" skipped="0" tests="95" time="0.157" timestamp="2026-12-15T02:44:47.977365+03:00" hostname="OsmanMelih"><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[EP-Q-VALID]" time="0.001"><failure message="AssertionError: assert {'quantity': ...'total': 1300} == {'quantity': ...'total': 1300}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;  {'status': ''} != {'status': 'PLACED'}&#10;  Use -v to get more diff">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E7A7050&gt;, sku = 'A'
+quantity = 3, unit_price = 100, premium = False, total = 1300, stock_after = 2
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E7A7050&gt;
+order_id = 'O1', returned = 1300, sku = 'A', quantity = 3, total = 1300
+stock_after = 2
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+        assert returned == total
+&gt;       assert shop.orders[order_id] == {"sku": sku, "quantity": quantity,
+                                         "total": total, "status": "PLACED"}
+E       AssertionError: assert {'quantity': ...'total': 1300} == {'quantity': ...'total': 1300}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': ''} != {'status': 'PLACED'}
+E         Use -v to get more diff
+
+tests\test_inventory.py:13: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[EP-U-VALID]" time="0.001"><failure message="AssertionError: assert {'quantity': ...'total': 2000} == {'quantity': ...'total': 2000}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;  {'status': ''} != {'status': 'PLACED'}&#10;  Use -v to get more diff">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E7A6BA0&gt;, sku = 'A'
+quantity = 1, unit_price = 1000, premium = False, total = 2000, stock_after = 4
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E7A6BA0&gt;
+order_id = 'O1', returned = 2000, sku = 'A', quantity = 1, total = 2000
+stock_after = 4
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+        assert returned == total
+&gt;       assert shop.orders[order_id] == {"sku": sku, "quantity": quantity,
+                                         "total": total, "status": "PLACED"}
+E       AssertionError: assert {'quantity': ...'total': 2000} == {'quantity': ...'total': 2000}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': ''} != {'status': 'PLACED'}
+E         Use -v to get more diff
+
+tests\test_inventory.py:13: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[EP-K-EXISTS]" time="0.001"><failure message="AssertionError: assert {'quantity': ...'total': 1100} == {'quantity': ...'total': 1100}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;  {'status': ''} != {'status': 'PLACED'}&#10;  Use -v to get more diff">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E7A7E90&gt;, sku = 'B'
+quantity = 1, unit_price = 100, premium = False, total = 1100, stock_after = 19
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E7A7E90&gt;
+order_id = 'O1', returned = 1100, sku = 'B', quantity = 1, total = 1100
+stock_after = 19
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+        assert returned == total
+&gt;       assert shop.orders[order_id] == {"sku": sku, "quantity": quantity,
+                                         "total": total, "status": "PLACED"}
+E       AssertionError: assert {'quantity': ...'total': 1100} == {'quantity': ...'total': 1100}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': ''} != {'status': 'PLACED'}
+E         Use -v to get more diff
+
+tests\test_inventory.py:13: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[BVA-Q-1]" time="0.001"><failure message="AssertionError: assert {'quantity': ...'total': 1100} == {'quantity': ...'total': 1100}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;  {'status': ''} != {'status': 'PLACED'}&#10;  Use -v to get more diff">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E820830&gt;, sku = 'A'
+quantity = 1, unit_price = 100, premium = False, total = 1100, stock_after = 4
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E820830&gt;
+order_id = 'O1', returned = 1100, sku = 'A', quantity = 1, total = 1100
+stock_after = 4
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+        assert returned == total
+&gt;       assert shop.orders[order_id] == {"sku": sku, "quantity": quantity,
+                                         "total": total, "status": "PLACED"}
+E       AssertionError: assert {'quantity': ...'total': 1100} == {'quantity': ...'total': 1100}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': ''} != {'status': 'PLACED'}
+E         Use -v to get more diff
+
+tests\test_inventory.py:13: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[BVA-Q-STOCK-1]" time="0.001"><failure message="AssertionError: assert {'quantity': ...'total': 1400} == {'quantity': ...'total': 1400}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;  {'status': ''} != {'status': 'PLACED'}&#10;  Use -v to get more diff">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E820F50&gt;, sku = 'A'
+quantity = 4, unit_price = 100, premium = False, total = 1400, stock_after = 1
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E820F50&gt;
+order_id = 'O1', returned = 1400, sku = 'A', quantity = 4, total = 1400
+stock_after = 1
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+        assert returned == total
+&gt;       assert shop.orders[order_id] == {"sku": sku, "quantity": quantity,
+                                         "total": total, "status": "PLACED"}
+E       AssertionError: assert {'quantity': ...'total': 1400} == {'quantity': ...'total': 1400}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': ''} != {'status': 'PLACED'}
+E         Use -v to get more diff
+
+tests\test_inventory.py:13: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[BVA-Q-STOCK]" time="0.001"><failure message="AssertionError: assert {'quantity': ...'total': 1500} == {'quantity': ...'total': 1500}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;  {'status': ''} != {'status': 'PLACED'}&#10;  Use -v to get more diff">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E821B50&gt;, sku = 'A'
+quantity = 5, unit_price = 100, premium = False, total = 1500, stock_after = 0
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E821B50&gt;
+order_id = 'O1', returned = 1500, sku = 'A', quantity = 5, total = 1500
+stock_after = 0
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+        assert returned == total
+&gt;       assert shop.orders[order_id] == {"sku": sku, "quantity": quantity,
+                                         "total": total, "status": "PLACED"}
+E       AssertionError: assert {'quantity': ...'total': 1500} == {'quantity': ...'total': 1500}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': ''} != {'status': 'PLACED'}
+E         Use -v to get more diff
+
+tests\test_inventory.py:13: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[BVA-U-1]" time="0.000"><failure message="AssertionError: assert {'quantity': ...'total': 1001} == {'quantity': ...'total': 1001}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;  {'status': ''} != {'status': 'PLACED'}&#10;  Use -v to get more diff">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E822CF0&gt;, sku = 'A'
+quantity = 1, unit_price = 1, premium = False, total = 1001, stock_after = 4
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E822CF0&gt;
+order_id = 'O1', returned = 1001, sku = 'A', quantity = 1, total = 1001
+stock_after = 4
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+        assert returned == total
+&gt;       assert shop.orders[order_id] == {"sku": sku, "quantity": quantity,
+                                         "total": total, "status": "PLACED"}
+E       AssertionError: assert {'quantity': ...'total': 1001} == {'quantity': ...'total': 1001}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': ''} != {'status': 'PLACED'}
+E         Use -v to get more diff
+
+tests\test_inventory.py:13: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[EP-ORDER-BASIC]" time="0.000"><failure message="AssertionError: assert {'quantity': ...'total': 3000} == {'quantity': ...'total': 3000}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;  {'status': ''} != {'status': 'PLACED'}&#10;  Use -v to get more diff">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E821940&gt;, sku = 'A'
+quantity = 2, unit_price = 1000, premium = False, total = 3000, stock_after = 3
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E821940&gt;
+order_id = 'O1', returned = 3000, sku = 'A', quantity = 2, total = 3000
+stock_after = 3
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+        assert returned == total
+&gt;       assert shop.orders[order_id] == {"sku": sku, "quantity": quantity,
+                                         "total": total, "status": "PLACED"}
+E       AssertionError: assert {'quantity': ...'total': 3000} == {'quantity': ...'total': 3000}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': ''} != {'status': 'PLACED'}
+E         Use -v to get more diff
+
+tests\test_inventory.py:13: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[EP-ORDER-PREMIUM-10000]" time="0.001"><failure message="AssertionError: assert {'quantity': ...'total': 9000} == {'quantity': ...'total': 9000}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;  {'status': ''} != {'status': 'PLACED'}&#10;  Use -v to get more diff">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E850B00&gt;, sku = 'B'
+quantity = 2, unit_price = 5000, premium = True, total = 9000, stock_after = 18
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E850B00&gt;
+order_id = 'O1', returned = 9000, sku = 'B', quantity = 2, total = 9000
+stock_after = 18
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+        assert returned == total
+&gt;       assert shop.orders[order_id] == {"sku": sku, "quantity": quantity,
+                                         "total": total, "status": "PLACED"}
+E       AssertionError: assert {'quantity': ...'total': 9000} == {'quantity': ...'total': 9000}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': ''} != {'status': 'PLACED'}
+E         Use -v to get more diff
+
+tests\test_inventory.py:13: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_second_order_with_new_id_is_accepted" time="0.000"><failure message="AssertionError: assert {'quantity': ...'total': 1100} == {'quantity': ...'total': 1100}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;  {'status': ''} != {'status': 'PLACED'}&#10;  Use -v to get more diff">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E820DA0&gt;
+
+    @pytest.mark.req("O1", "O7")
+    def test_second_order_with_new_id_is_accepted(shop):
+        """EP-I-NEW: a different ID is accepted; both orders are kept and stock adds up."""
+        shop.place("O1", "A", 2, 100)
+        returned = shop.place("O2", "A", 1, 100)
+&gt;       assert_placed(shop, "O2", returned, "A", 1, 1100, 2)
+
+tests\test_inventory.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E820DA0&gt;
+order_id = 'O2', returned = 1100, sku = 'A', quantity = 1, total = 1100
+stock_after = 2
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+        assert returned == total
+&gt;       assert shop.orders[order_id] == {"sku": sku, "quantity": quantity,
+                                         "total": total, "status": "PLACED"}
+E       AssertionError: assert {'quantity': ...'total': 1100} == {'quantity': ...'total': 1100}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': ''} != {'status': 'PLACED'}
+E         Use -v to get more diff
+
+tests\test_inventory.py:13: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[EP-Q-NEG]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-MINUS1]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-0]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[EP-Q-OVER]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-STOCK+1]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[EP-U-NEG]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[BVA-U-MINUS1]" time="0.001" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[BVA-U-0]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[EP-K-UNKNOWN]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[EP-K-ZERO]" time="0.000" /><testcase classname="tests.test_inventory" name="test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-PLACED]" time="0.000" /><testcase classname="tests.test_inventory" name="test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-SHIPPED]" time="0.000"><failure message="ValueError: invalid transition">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7CECE720&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.take at 0x000001AC7E88C400&gt;
+events = ['ship']
+
+    @pytest.mark.req("O1", "O6")
+    @pytest.mark.parametrize("events", [
+        pytest.param([], id="EP-I-DUP-PLACED"),             # also ST-PLACED-place
+        pytest.param(["ship"], id="EP-I-DUP-SHIPPED"),      # also ST-SHIPPED-place
+        pytest.param(["cancel"], id="EP-I-DUP-CANCELLED"),  # also ST-CANCELLED-place (assumption A1)
+    ])
+    def test_duplicate_order_id_is_rejected_and_changes_nothing(shop, snapshot, events):
+        shop.place("O1", "A", 2, 100)
+        for event in events:
+&gt;           getattr(shop, event)("O1")
+
+tests\test_inventory.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000001AC7CECE720&gt;
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+&gt;           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError</failure></testcase><testcase classname="tests.test_inventory" name="test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-CANCELLED]" time="0.000"><failure message="ValueError: invalid transition">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E7A7D40&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.take at 0x000001AC7E88C680&gt;
+events = ['cancel']
+
+    @pytest.mark.req("O1", "O6")
+    @pytest.mark.parametrize("events", [
+        pytest.param([], id="EP-I-DUP-PLACED"),             # also ST-PLACED-place
+        pytest.param(["ship"], id="EP-I-DUP-SHIPPED"),      # also ST-SHIPPED-place
+        pytest.param(["cancel"], id="EP-I-DUP-CANCELLED"),  # also ST-CANCELLED-place (assumption A1)
+    ])
+    def test_duplicate_order_id_is_rejected_and_changes_nothing(shop, snapshot, events):
+        shop.place("O1", "A", 2, 100)
+        for event in events:
+&gt;           getattr(shop, event)("O1")
+
+tests\test_inventory.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000001AC7E7A7D40&gt;
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+&gt;           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError</failure></testcase><testcase classname="tests.test_lifecycle" name="test_valid_place_enters_placed_state" time="0.000"><failure message="AssertionError: assert '' == 'PLACED'&#10;  &#10;  - PLACED">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E7A6E40&gt;
+
+    @pytest.mark.req("O7", "T1")
+    def test_valid_place_enters_placed_state(shop):
+        """ST-NONE-place: NONE -&gt; PLACED, stock reserved."""
+        placed_order(shop)
+&gt;       assert shop.orders["O1"]["status"] == "PLACED"
+E       AssertionError: assert '' == 'PLACED'
+E         
+E         - PLACED
+
+tests\test_lifecycle.py:23: AssertionError</failure></testcase><testcase classname="tests.test_lifecycle" name="test_invalid_place_leaves_id_unregistered" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_unknown_order_id_raises_key_error[ST-NONE-ship]" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_unknown_order_id_raises_key_error[ST-NONE-cancel]" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_ship_placed_order" time="0.000"><failure message="ValueError: invalid transition">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E850C80&gt;
+
+    @pytest.mark.req("T1", "T2")
+    def test_ship_placed_order(shop):
+        """ST-PLACED-ship: PLACED -&gt; SHIPPED, stock unchanged."""
+        placed_order(shop)
+&gt;       shop.ship("O1")
+
+tests\test_lifecycle.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000001AC7E850C80&gt;
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+&gt;           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError</failure></testcase><testcase classname="tests.test_lifecycle" name="test_cancel_placed_order_restores_stock" time="0.000"><failure message="ValueError: invalid transition">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E851070&gt;
+
+    @pytest.mark.req("T1", "T3")
+    def test_cancel_placed_order_restores_stock(shop):
+        """ST-PLACED-cancel: PLACED -&gt; CANCELLED, reserved stock is restored."""
+        placed_order(shop)
+&gt;       shop.cancel("O1")
+
+tests\test_lifecycle.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000001AC7E851070&gt;
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+&gt;           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError</failure></testcase><testcase classname="tests.test_lifecycle" name="test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-ship]" time="0.000"><failure message="ValueError: invalid transition">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E853260&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.take at 0x000001AC7E88D4E0&gt;
+first = 'ship', second = 'ship'
+
+    @pytest.mark.parametrize("first, second", [
+        pytest.param("ship", "ship", id="ST-SHIPPED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("ship", "cancel", id="ST-SHIPPED-cancel", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "ship", id="ST-CANCELLED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "cancel", id="ST-CANCELLED-cancel",
+                     marks=pytest.mark.req("T1", "T3", "T4")),
+    ])
+    def test_transition_from_terminal_state_is_rejected_and_changes_nothing(shop, snapshot,
+                                                                            first, second):
+        placed_order(shop)
+&gt;       getattr(shop, first)("O1")
+
+tests\test_lifecycle.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000001AC7E853260&gt;
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+&gt;           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError</failure></testcase><testcase classname="tests.test_lifecycle" name="test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-cancel]" time="0.000"><failure message="ValueError: invalid transition">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E851E20&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.take at 0x000001AC7E88D760&gt;
+first = 'ship', second = 'cancel'
+
+    @pytest.mark.parametrize("first, second", [
+        pytest.param("ship", "ship", id="ST-SHIPPED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("ship", "cancel", id="ST-SHIPPED-cancel", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "ship", id="ST-CANCELLED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "cancel", id="ST-CANCELLED-cancel",
+                     marks=pytest.mark.req("T1", "T3", "T4")),
+    ])
+    def test_transition_from_terminal_state_is_rejected_and_changes_nothing(shop, snapshot,
+                                                                            first, second):
+        placed_order(shop)
+&gt;       getattr(shop, first)("O1")
+
+tests\test_lifecycle.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000001AC7E851E20&gt;
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+&gt;           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError</failure></testcase><testcase classname="tests.test_lifecycle" name="test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-ship]" time="0.000"><failure message="ValueError: invalid transition">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E853680&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.take at 0x000001AC7E88D9E0&gt;
+first = 'cancel', second = 'ship'
+
+    @pytest.mark.parametrize("first, second", [
+        pytest.param("ship", "ship", id="ST-SHIPPED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("ship", "cancel", id="ST-SHIPPED-cancel", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "ship", id="ST-CANCELLED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "cancel", id="ST-CANCELLED-cancel",
+                     marks=pytest.mark.req("T1", "T3", "T4")),
+    ])
+    def test_transition_from_terminal_state_is_rejected_and_changes_nothing(shop, snapshot,
+                                                                            first, second):
+        placed_order(shop)
+&gt;       getattr(shop, first)("O1")
+
+tests\test_lifecycle.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000001AC7E853680&gt;
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+&gt;           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError</failure></testcase><testcase classname="tests.test_lifecycle" name="test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-cancel]" time="0.000"><failure message="ValueError: invalid transition">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E89C110&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.take at 0x000001AC7E88D440&gt;
+first = 'cancel', second = 'cancel'
+
+    @pytest.mark.parametrize("first, second", [
+        pytest.param("ship", "ship", id="ST-SHIPPED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("ship", "cancel", id="ST-SHIPPED-cancel", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "ship", id="ST-CANCELLED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "cancel", id="ST-CANCELLED-cancel",
+                     marks=pytest.mark.req("T1", "T3", "T4")),
+    ])
+    def test_transition_from_terminal_state_is_rejected_and_changes_nothing(shop, snapshot,
+                                                                            first, second):
+        placed_order(shop)
+&gt;       getattr(shop, first)("O1")
+
+tests\test_lifecycle.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000001AC7E89C110&gt;
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+&gt;           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError</failure></testcase><testcase classname="tests.test_lifecycle" name="test_sequence_place_ship_cancel" time="0.000"><failure message="ValueError: invalid transition">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E89FD40&gt;
+
+    @pytest.mark.req("T1", "T4")
+    def test_sequence_place_ship_cancel(shop):
+        """SEQ-PLACE-SHIP-CANCEL: a shipped order cannot be cancelled; stock is not returned."""
+        placed_order(shop)
+&gt;       shop.ship("O1")
+
+tests\test_lifecycle.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000001AC7E89FD40&gt;
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+&gt;           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError</failure></testcase><testcase classname="tests.test_lifecycle" name="test_sequence_place_cancel_cancel" time="0.000"><failure message="ValueError: invalid transition">shop = &lt;bookstore.orders.Bookstore object at 0x000001AC7E89E7B0&gt;
+
+    @pytest.mark.req("T3", "T4")
+    def test_sequence_place_cancel_cancel(shop):
+        """SEQ-PLACE-CANCEL-CANCEL: stock is restored exactly once (5, not 7)."""
+        placed_order(shop)
+&gt;       shop.cancel("O1")
+
+tests\test_lifecycle.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000001AC7E89E7B0&gt;
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] != 'PLACED':
+&gt;           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-none]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-coupon]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-none]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_rejects_negative_subtotal[EP-NEG-total-none]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_rejects_negative_subtotal[EP-NEG-total-all]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_accepts_zero_and_one[BVA-ZERO-discount-none]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_accepts_zero_and_one[BVA-ZERO-discount-premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_accepts_zero_and_one[BVA-ONE-discount-premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_accepts_zero_and_one[BVA-ZERO-shipping]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_accepts_zero_and_one[BVA-ONE-shipping]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_of_zero_subtotal_is_shipping_only" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_partitions[EP-D-E2-premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_partitions[EP-D-E2-coupon]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_partitions[EP-D-E2-none]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_partitions[EP-D-E3-premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_partitions[EP-D-E3-coupon]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_partitions[EP-D-E3-none]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R1]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R2]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R3]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R4]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R5]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R6]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R7]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R8]" time="0.000" /><testcase classname="tests.test_pricing" name="test_premium_discount_threshold[BVA-D-9999]" time="0.000" /><testcase classname="tests.test_pricing" name="test_premium_discount_threshold[BVA-D-10000]" time="0.000" /><testcase classname="tests.test_pricing" name="test_premium_discount_threshold[BVA-D-10001]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partitions[EP-S-E4-premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partitions[EP-S-E4-express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partitions[EP-S-E4-standard]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partitions[EP-S-E5-premium-express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partitions[EP-S-E5-standard]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S1]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S2]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S3]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S4]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S5]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S6]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S7]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S8]" time="0.000" /><testcase classname="tests.test_pricing" name="test_free_shipping_threshold[BVA-S-14999]" time="0.000" /><testcase classname="tests.test_pricing" name="test_free_shipping_threshold[BVA-S-15000]" time="0.000" /><testcase classname="tests.test_pricing" name="test_free_shipping_threshold[BVA-S-15001]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-0]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-1999-C]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-9999-P]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-10000-P]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-10001-PC]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-10000-C]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-10000]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-14999-E]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-14999-PE]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-15000-P]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-15000-CE]" time="0.000" /><testcase classname="tests.test_starter" name="test_standard_shipping" time="0.000" /><testcase classname="tests.test_starter" name="test_order_reduces_stock" time="0.000" /></testsuite></testsuites>
