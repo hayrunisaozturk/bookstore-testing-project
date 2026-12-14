@@ -1,0 +1,29 @@
+# command : python mutation/run_mutants.py --suite starter --round 1
+# date    : 2026-12-15T02:29:47
+# python  : 3.12.10 (Windows)
+# commit  : 1756acd
+# exit    : 0
+
+M01  bookstore/pricing.py:2                     'subtotal < 0' -> 'subtotal <= 0'                  SURVIVED   (0 failing tests)
+M02  bookstore/pricing.py:4                'subtotal >= 10000' -> 'subtotal > 10000'               SURVIVED   (0 failing tests)
+M03  bookstore/pricing.py:4             'premium and subtotal' -> 'premium or subtotal'            SURVIVED   (0 failing tests)
+M04  bookstore/pricing.py:5                        'return 15' -> 'return 16'                      SURVIVED   (0 failing tests)
+M05  bookstore/pricing.py:8                       'if coupon:' -> 'if not coupon:'                 SURVIVED   (0 failing tests)
+M06  bookstore/pricing.py:14                    'subtotal < 0' -> 'subtotal <= 0'                  SURVIVED   (0 failing tests)
+M07  bookstore/pricing.py:16               'subtotal >= 15000' -> 'subtotal > 15000'               SURVIVED   (0 failing tests)
+M08  bookstore/pricing.py:19                      'return 500' -> 'return 600'                     SURVIVED   (0 failing tests)
+M09  bookstore/pricing.py:20                     'if express:' -> 'if not express:'                KILLED     (1 failing tests)
+M10  bookstore/pricing.py:26                          '// 100' -> '/ 100'                          SURVIVED   (0 failing tests)
+M11  bookstore/pricing.py:27             'subtotal - discount' -> 'subtotal + discount'            SURVIVED   (0 failing tests)
+M12  bookstore/orders.py:12                   'quantity <= 0' -> 'quantity < 0'                   SURVIVED   (0 failing tests)
+M13  bookstore/orders.py:12                 'unit_price <= 0' -> 'unit_price < 0'                 SURVIVED   (0 failing tests)
+M14  bookstore/orders.py:12                   'quantity <= 0' -> 'quantity < 1'                   SURVIVED   (0 failing tests)
+M15  bookstore/orders.py:14      'quantity > self.stock[sku]' -> 'quantity >= self.stock[sku]'    SURVIVED   (0 failing tests)
+M16  bookstore/orders.py:17                     '-= quantity' -> '+= quantity'                    KILLED     (1 failing tests)
+M17  bookstore/orders.py:24                     "!= 'PLACED'" -> "== 'PLACED'"                    SURVIVED   (0 failing tests)
+M18  bookstore/orders.py:30                     "!= 'PLACED'" -> "== 'PLACED'"                    SURVIVED   (0 failing tests)
+M19  bookstore/orders.py:32            "+= order['quantity']" -> "-= order['quantity']"           SURVIVED   (0 failing tests)
+
+**Score = killed / (killed + non-equivalent survived) = 2 / 19 = 10.5%**  
+Killed 2, survived (non-equivalent) 17, equivalent 0, invalid 0, timeout 0, total 19.
+[saved to mutation/results/r1_starter.md and .csv]

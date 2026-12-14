@@ -1,0 +1,29 @@
+# command : python mutation/run_mutants.py --suite expanded --round 1 --label with_equivalence
+# date    : 2026-12-15T02:30:53
+# python  : 3.12.10 (Windows)
+# commit  : 1756acd
+# exit    : 0
+
+M01  bookstore/pricing.py:2                     'subtotal < 0' -> 'subtotal <= 0'                  KILLED     (4 failing tests)
+M02  bookstore/pricing.py:4                'subtotal >= 10000' -> 'subtotal > 10000'               KILLED     (5 failing tests)
+M03  bookstore/pricing.py:4             'premium and subtotal' -> 'premium or subtotal'            KILLED     (15 failing tests)
+M04  bookstore/pricing.py:5                        'return 15' -> 'return 16'                      KILLED     (10 failing tests)
+M05  bookstore/pricing.py:8                       'if coupon:' -> 'if not coupon:'                 KILLED     (23 failing tests)
+M06  bookstore/pricing.py:14                    'subtotal < 0' -> 'subtotal <= 0'                  KILLED     (3 failing tests)
+M07  bookstore/pricing.py:16               'subtotal >= 15000' -> 'subtotal > 15000'               KILLED     (7 failing tests)
+M08  bookstore/pricing.py:19                      'return 500' -> 'return 600'                     KILLED     (8 failing tests)
+M09  bookstore/pricing.py:20                     'if express:' -> 'if not express:'                KILLED     (24 failing tests)
+M10  bookstore/pricing.py:26                          '// 100' -> '/ 100'                          KILLED     (4 failing tests)
+M11  bookstore/pricing.py:27             'subtotal - discount' -> 'subtotal + discount'            KILLED     (9 failing tests)
+M12  bookstore/orders.py:12                   'quantity <= 0' -> 'quantity < 0'                   KILLED     (2 failing tests)
+M13  bookstore/orders.py:12                 'unit_price <= 0' -> 'unit_price < 0'                 KILLED     (1 failing tests)
+M14  bookstore/orders.py:12                   'quantity <= 0' -> 'quantity < 1'                   EQUIVALENT (0 failing tests)
+M15  bookstore/orders.py:14      'quantity > self.stock[sku]' -> 'quantity >= self.stock[sku]'    KILLED     (1 failing tests)
+M16  bookstore/orders.py:17                     '-= quantity' -> '+= quantity'                    KILLED     (16 failing tests)
+M17  bookstore/orders.py:24                     "!= 'PLACED'" -> "== 'PLACED'"                    KILLED     (6 failing tests)
+M18  bookstore/orders.py:30                     "!= 'PLACED'" -> "== 'PLACED'"                    KILLED     (7 failing tests)
+M19  bookstore/orders.py:32            "+= order['quantity']" -> "-= order['quantity']"           KILLED     (2 failing tests)
+
+**Score = killed / (killed + non-equivalent survived) = 18 / 18 = 100.0%**  
+Killed 18, survived (non-equivalent) 0, equivalent 1, invalid 0, timeout 0, total 19.
+[saved to mutation/results/r1_expanded_with_equivalence.md and .csv]

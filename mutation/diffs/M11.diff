@@ -1,0 +1,8 @@
+--- a/bookstore/pricing.py
++++ b/bookstore/pricing.py
+@@ -24,4 +24,4 @@
+ 
+ def order_total(subtotal, premium, coupon, express):
+     discount = subtotal * discount_rate(subtotal, premium, coupon) // 100
+-    return subtotal - discount + shipping_fee(subtotal, premium, express)
++    return subtotal + discount + shipping_fee(subtotal, premium, express)

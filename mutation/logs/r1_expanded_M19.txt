@@ -1,0 +1,38 @@
+............................F.....F..................................... [ 75%]
+.......................                                                  [100%]
+================================== FAILURES ===================================
+___________________ test_cancel_placed_order_restores_stock ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x000002247826C410>
+
+    @pytest.mark.req("T1", "T3")
+    def test_cancel_placed_order_restores_stock(shop):
+        """ST-PLACED-cancel: PLACED -> CANCELLED, reserved stock is restored."""
+        placed_order(shop)
+        shop.cancel("O1")
+        assert shop.orders["O1"]["status"] == "CANCELLED"
+>       assert shop.stock["A"] == 5
+E       assert 1 == 5
+
+tests\test_lifecycle.py:68: AssertionError
+______________________ test_sequence_place_cancel_cancel ______________________
+
+shop = <bookstore.orders.Bookstore object at 0x000002247826F260>
+
+    @pytest.mark.req("T3", "T4")
+    def test_sequence_place_cancel_cancel(shop):
+        """SEQ-PLACE-CANCEL-CANCEL: stock is restored exactly once (5, not 7)."""
+        placed_order(shop)
+        shop.cancel("O1")
+        with pytest.raises(ValueError):
+            shop.cancel("O1")
+        assert shop.orders["O1"]["status"] == "CANCELLED"
+>       assert shop.stock["A"] == 5
+E       assert 1 == 5
+
+tests\test_lifecycle.py:111: AssertionError
+- generated xml file: C:\bookstore\bookstore_project\mutation\logs\r1_expanded_M19.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_lifecycle.py::test_cancel_placed_order_restores_stock - ass...
+FAILED tests/test_lifecycle.py::test_sequence_place_cancel_cancel - assert 1 ...
+2 failed, 93 passed in 0.17s

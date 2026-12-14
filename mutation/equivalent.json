@@ -1,4 +1,6 @@
 {
-  "description": "Survived mutants that were analysed and judged equivalent, with the justification. Only mutants listed here are excluded from the mutation score. Fill this in after analysing round 1; an empty object means no mutant is treated as equivalent.",
-  "equivalent": {}
+  "description": "Survived mutants that were analysed and judged equivalent, with the justification. Only mutants listed here are excluded from the mutation score.",
+  "equivalent": {
+    "M14": "orders.py line 12: `quantity <= 0` -> `quantity < 1`. The brief states 'Assume Boolean flags, integer quantities and prices' and that other input types are outside the required scope. For every integer q, `q <= 0` and `q < 1` have the same truth value, so the mutant cannot change any observable behaviour in the specified input domain. It differs only for a non-integer quantity such as 0.5, which is out of scope. M14 survived round 1 with all 95 tests passing (mutation/logs/r1_expanded_M14.txt); it is therefore classified as equivalent and excluded from the score."
+  }
 }
