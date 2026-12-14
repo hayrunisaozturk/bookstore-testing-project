@@ -1,0 +1,51 @@
+.........F.................F............................................ [ 75%]
+.......................                                                  [100%]
+================================== FAILURES ===================================
+__________________ test_second_order_with_new_id_is_accepted __________________
+
+shop = <bookstore.orders.Bookstore object at 0x00000202CA7074A0>
+
+    @pytest.mark.req("O1", "O7")
+    def test_second_order_with_new_id_is_accepted(shop):
+        """EP-I-NEW: a different ID is accepted; both orders are kept and stock adds up."""
+        shop.place("O1", "A", 2, 100)
+        returned = shop.place("O2", "A", 1, 100)
+>       assert_placed(shop, "O2", returned, "A", 1, 1100, 2)
+
+tests\test_inventory.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = <bookstore.orders.Bookstore object at 0x00000202CA7074A0>
+order_id = 'O2', returned = 590, sku = 'A', quantity = 1, total = 1100
+stock_after = 2
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+>       assert returned == total
+E       assert 590 == 1100
+
+tests\test_inventory.py:12: AssertionError
+___________________________ test_ship_placed_order ____________________________
+
+shop = <bookstore.orders.Bookstore object at 0x00000202CA780500>
+
+    @pytest.mark.req("T1", "T2")
+    def test_ship_placed_order(shop):
+        """ST-PLACED-ship: PLACED -> SHIPPED, stock unchanged."""
+        placed_order(shop)
+        shop.ship("O1")
+>       assert shop.orders["O1"] == {"sku": "A", "quantity": 2, "total": 3000,
+                                     "status": "SHIPPED"}
+E       AssertionError: assert {'quantity': ...'total': 2300} == {'quantity': ...'total': 3000}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'total': 2300} != {'total': 3000}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:57: AssertionError
+- generated xml file: C:\Users\osman\Desktop\Software Testing Project\wt-r2\mutation\logs\r2_expanded_before_tests_verify_osman_M33.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_inventory.py::test_second_order_with_new_id_is_accepted - a...
+FAILED tests/test_lifecycle.py::test_ship_placed_order - AssertionError: asse...
+2 failed, 93 passed in 0.14s
