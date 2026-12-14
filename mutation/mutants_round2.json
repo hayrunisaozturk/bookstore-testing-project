@@ -1,0 +1,320 @@
+{
+ "description": "Round 2 mutant list, frozen BEFORE round 2 was run. Selection rule (systematic, not chosen by result): every operator site of the corrected code that round 1 did not mutate, using CRP (integer constant c -> c+1; Boolean default False -> True; string constant -> ''), BOOL/LCR (negate condition, swap and/or) and AOR (swap * with +, + with -). Mutant IDs continue from round 1.",
+ "mutants": [
+  {
+   "id": "M20",
+   "file": "bookstore/pricing.py",
+   "line": 2,
+   "operator": "CRP",
+   "original": "subtotal < 0",
+   "mutated": "subtotal < 1",
+   "note": "discount_rate lower bound 0 -> 1"
+  },
+  {
+   "id": "M21",
+   "file": "bookstore/pricing.py",
+   "line": 4,
+   "operator": "CRP",
+   "original": ">= 10000",
+   "mutated": ">= 10001",
+   "note": "premium threshold constant"
+  },
+  {
+   "id": "M22",
+   "file": "bookstore/pricing.py",
+   "line": 7,
+   "operator": "CRP",
+   "original": "return 10",
+   "mutated": "return 11",
+   "note": "premium low rate"
+  },
+  {
+   "id": "M23",
+   "file": "bookstore/pricing.py",
+   "line": 9,
+   "operator": "CRP",
+   "original": "return 5",
+   "mutated": "return 6",
+   "note": "coupon rate"
+  },
+  {
+   "id": "M24",
+   "file": "bookstore/pricing.py",
+   "line": 10,
+   "operator": "CRP",
+   "original": "return 0",
+   "mutated": "return 1",
+   "note": "no-discount rate"
+  },
+  {
+   "id": "M25",
+   "file": "bookstore/pricing.py",
+   "line": 14,
+   "operator": "CRP",
+   "original": "subtotal < 0",
+   "mutated": "subtotal < 1",
+   "note": "shipping_fee lower bound 0 -> 1"
+  },
+  {
+   "id": "M26",
+   "file": "bookstore/pricing.py",
+   "line": 16,
+   "operator": "CRP",
+   "original": ">= 15000",
+   "mutated": ">= 15001",
+   "note": "free-shipping threshold constant"
+  },
+  {
+   "id": "M27",
+   "file": "bookstore/pricing.py",
+   "line": 17,
+   "operator": "CRP",
+   "original": "return 0",
+   "mutated": "return 1",
+   "note": "free shipping fee"
+  },
+  {
+   "id": "M28",
+   "file": "bookstore/pricing.py",
+   "line": 21,
+   "operator": "CRP",
+   "original": "return 1500",
+   "mutated": "return 1501",
+   "note": "express fee"
+  },
+  {
+   "id": "M29",
+   "file": "bookstore/pricing.py",
+   "line": 22,
+   "operator": "CRP",
+   "original": "return 1000",
+   "mutated": "return 1001",
+   "note": "standard fee"
+  },
+  {
+   "id": "M30",
+   "file": "bookstore/pricing.py",
+   "line": 26,
+   "operator": "CRP",
+   "original": "// 100",
+   "mutated": "// 101",
+   "note": "percent divisor"
+  },
+  {
+   "id": "M31",
+   "file": "bookstore/orders.py",
+   "line": 12,
+   "operator": "CRP",
+   "original": "quantity <= 0",
+   "mutated": "quantity <= 1",
+   "note": "quantity lower bound"
+  },
+  {
+   "id": "M32",
+   "file": "bookstore/orders.py",
+   "line": 12,
+   "operator": "CRP",
+   "original": "unit_price <= 0",
+   "mutated": "unit_price <= 1",
+   "note": "unit price lower bound"
+  },
+  {
+   "id": "M33",
+   "file": "bookstore/orders.py",
+   "line": 8,
+   "operator": "CRP",
+   "original": "premium=False",
+   "mutated": "premium=True",
+   "note": "default premium flag"
+  },
+  {
+   "id": "M34",
+   "file": "bookstore/orders.py",
+   "line": 9,
+   "operator": "CRP",
+   "original": "coupon=False",
+   "mutated": "coupon=True",
+   "note": "default coupon flag"
+  },
+  {
+   "id": "M35",
+   "file": "bookstore/orders.py",
+   "line": 9,
+   "operator": "CRP",
+   "original": "express=False",
+   "mutated": "express=True",
+   "note": "default express flag"
+  },
+  {
+   "id": "M36",
+   "file": "bookstore/orders.py",
+   "line": 19,
+   "operator": "CRP",
+   "original": "'status': 'PLACED'",
+   "mutated": "'status': ''",
+   "note": "initial status"
+  },
+  {
+   "id": "M37",
+   "file": "bookstore/orders.py",
+   "line": 26,
+   "operator": "CRP",
+   "original": "'SHIPPED'",
+   "mutated": "''",
+   "note": "shipped status"
+  },
+  {
+   "id": "M38",
+   "file": "bookstore/orders.py",
+   "line": 33,
+   "operator": "CRP",
+   "original": "'CANCELLED'",
+   "mutated": "''",
+   "note": "cancelled status"
+  },
+  {
+   "id": "M39",
+   "file": "bookstore/pricing.py",
+   "line": 3,
+   "operator": "CRP",
+   "original": "'negative subtotal'",
+   "mutated": "''",
+   "note": "error message only"
+  },
+  {
+   "id": "M40",
+   "file": "bookstore/pricing.py",
+   "line": 15,
+   "operator": "CRP",
+   "original": "'negative subtotal'",
+   "mutated": "''",
+   "note": "error message only"
+  },
+  {
+   "id": "M41",
+   "file": "bookstore/orders.py",
+   "line": 11,
+   "operator": "CRP",
+   "original": "'duplicate order'",
+   "mutated": "''",
+   "note": "error message only"
+  },
+  {
+   "id": "M42",
+   "file": "bookstore/orders.py",
+   "line": 13,
+   "operator": "CRP",
+   "original": "'invalid order'",
+   "mutated": "''",
+   "note": "error message only"
+  },
+  {
+   "id": "M43",
+   "file": "bookstore/orders.py",
+   "line": 15,
+   "operator": "CRP",
+   "original": "'insufficient stock'",
+   "mutated": "''",
+   "note": "error message only"
+  },
+  {
+   "id": "M44",
+   "file": "bookstore/orders.py",
+   "line": 25,
+   "operator": "CRP",
+   "original": "'invalid transition'",
+   "mutated": "''",
+   "note": "error message only"
+  },
+  {
+   "id": "M45",
+   "file": "bookstore/orders.py",
+   "line": 31,
+   "operator": "CRP",
+   "original": "'invalid transition'",
+   "mutated": "''",
+   "note": "error message only"
+  },
+  {
+   "id": "M46",
+   "file": "bookstore/pricing.py",
+   "line": 6,
+   "operator": "BOOL",
+   "original": "if premium:",
+   "mutated": "if not premium:",
+   "note": "discount: premium branch inverted"
+  },
+  {
+   "id": "M47",
+   "file": "bookstore/pricing.py",
+   "line": 18,
+   "operator": "BOOL",
+   "original": "if premium:",
+   "mutated": "if not premium:",
+   "note": "shipping: premium branch inverted"
+  },
+  {
+   "id": "M48",
+   "file": "bookstore/orders.py",
+   "line": 10,
+   "operator": "BOOL",
+   "original": "order_id in self.orders",
+   "mutated": "order_id not in self.orders",
+   "note": "duplicate check inverted"
+  },
+  {
+   "id": "M49",
+   "file": "bookstore/orders.py",
+   "line": 12,
+   "operator": "BOOL",
+   "original": "sku not in self.stock",
+   "mutated": "sku in self.stock",
+   "note": "SKU check inverted"
+  },
+  {
+   "id": "M50",
+   "file": "bookstore/orders.py",
+   "line": 12,
+   "operator": "LCR",
+   "original": "or quantity",
+   "mutated": "and quantity",
+   "note": "first connector of the validity check"
+  },
+  {
+   "id": "M51",
+   "file": "bookstore/orders.py",
+   "line": 12,
+   "operator": "LCR",
+   "original": "or unit_price",
+   "mutated": "and unit_price",
+   "note": "second connector of the validity check"
+  },
+  {
+   "id": "M52",
+   "file": "bookstore/pricing.py",
+   "line": 26,
+   "operator": "AOR",
+   "original": "subtotal * discount_rate",
+   "mutated": "subtotal + discount_rate",
+   "note": "discount product"
+  },
+  {
+   "id": "M53",
+   "file": "bookstore/pricing.py",
+   "line": 27,
+   "operator": "AOR",
+   "original": "+ shipping_fee",
+   "mutated": "- shipping_fee",
+   "note": "shipping added to total"
+  },
+  {
+   "id": "M54",
+   "file": "bookstore/orders.py",
+   "line": 16,
+   "operator": "AOR",
+   "original": "quantity * unit_price",
+   "mutated": "quantity + unit_price",
+   "note": "order subtotal"
+  }
+ ]
+}

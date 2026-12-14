@@ -1,0 +1,4 @@
+{
+  "description": "Survived mutants that were analysed and judged equivalent, with the justification. Only mutants listed here are excluded from the mutation score. Fill this in after analysing round 1; an empty object means no mutant is treated as equivalent.",
+  "equivalent": {}
+}
