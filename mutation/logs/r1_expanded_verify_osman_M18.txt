@@ -1,0 +1,188 @@
+......................F.....F.FFFFF..................................... [ 75%]
+.......................                                                  [100%]
+================================== FAILURES ===================================
+_ test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-CANCELLED] _
+
+shop = <bookstore.orders.Bookstore object at 0x000001B2CEDA03E0>
+snapshot = <function snapshot.<locals>.take at 0x000001B2CEDAA5C0>
+events = ['cancel']
+
+    @pytest.mark.req("O1", "O6")
+    @pytest.mark.parametrize("events", [
+        pytest.param([], id="EP-I-DUP-PLACED"),             # also ST-PLACED-place
+        pytest.param(["ship"], id="EP-I-DUP-SHIPPED"),      # also ST-SHIPPED-place
+        pytest.param(["cancel"], id="EP-I-DUP-CANCELLED"),  # also ST-CANCELLED-place (assumption A1)
+    ])
+    def test_duplicate_order_id_is_rejected_and_changes_nothing(shop, snapshot, events):
+        shop.place("O1", "A", 2, 100)
+        for event in events:
+>           getattr(shop, event)("O1")
+
+tests\test_inventory.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001B2CEDA03E0>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+___________________ test_cancel_placed_order_restores_stock ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001B2CEDA29C0>
+
+    @pytest.mark.req("T1", "T3")
+    def test_cancel_placed_order_restores_stock(shop):
+        """ST-PLACED-cancel: PLACED -> CANCELLED, reserved stock is restored."""
+        placed_order(shop)
+>       shop.cancel("O1")
+
+tests\test_lifecycle.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001B2CEDA29C0>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+_ test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-cancel] _
+
+shop = <bookstore.orders.Bookstore object at 0x000001B2CEDA0DA0>
+snapshot = <function snapshot.<locals>.take at 0x000001B2CED2CE00>
+first = 'ship', second = 'cancel'
+
+    @pytest.mark.parametrize("first, second", [
+        pytest.param("ship", "ship", id="ST-SHIPPED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("ship", "cancel", id="ST-SHIPPED-cancel", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "ship", id="ST-CANCELLED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "cancel", id="ST-CANCELLED-cancel",
+                     marks=pytest.mark.req("T1", "T3", "T4")),
+    ])
+    def test_transition_from_terminal_state_is_rejected_and_changes_nothing(shop, snapshot,
+                                                                            first, second):
+        placed_order(shop)
+        getattr(shop, first)("O1")
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_lifecycle.py:85: Failed
+_ test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-ship] _
+
+shop = <bookstore.orders.Bookstore object at 0x000001B2CEDA2A80>
+snapshot = <function snapshot.<locals>.take at 0x000001B2CED2D080>
+first = 'cancel', second = 'ship'
+
+    @pytest.mark.parametrize("first, second", [
+        pytest.param("ship", "ship", id="ST-SHIPPED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("ship", "cancel", id="ST-SHIPPED-cancel", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "ship", id="ST-CANCELLED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "cancel", id="ST-CANCELLED-cancel",
+                     marks=pytest.mark.req("T1", "T3", "T4")),
+    ])
+    def test_transition_from_terminal_state_is_rejected_and_changes_nothing(shop, snapshot,
+                                                                            first, second):
+        placed_order(shop)
+>       getattr(shop, first)("O1")
+
+tests\test_lifecycle.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001B2CEDA2A80>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+_ test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-cancel] _
+
+shop = <bookstore.orders.Bookstore object at 0x000001B2CEDA2E40>
+snapshot = <function snapshot.<locals>.take at 0x000001B2CED2CC20>
+first = 'cancel', second = 'cancel'
+
+    @pytest.mark.parametrize("first, second", [
+        pytest.param("ship", "ship", id="ST-SHIPPED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("ship", "cancel", id="ST-SHIPPED-cancel", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "ship", id="ST-CANCELLED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "cancel", id="ST-CANCELLED-cancel",
+                     marks=pytest.mark.req("T1", "T3", "T4")),
+    ])
+    def test_transition_from_terminal_state_is_rejected_and_changes_nothing(shop, snapshot,
+                                                                            first, second):
+        placed_order(shop)
+>       getattr(shop, first)("O1")
+
+tests\test_lifecycle.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001B2CEDA2E40>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+_______________________ test_sequence_place_ship_cancel _______________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001B2CEDA21B0>
+
+    @pytest.mark.req("T1", "T4")
+    def test_sequence_place_ship_cancel(shop):
+        """SEQ-PLACE-SHIP-CANCEL: a shipped order cannot be cancelled; stock is not returned."""
+        placed_order(shop)
+        shop.ship("O1")
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_lifecycle.py:97: Failed
+______________________ test_sequence_place_cancel_cancel ______________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001B2CEE041D0>
+
+    @pytest.mark.req("T3", "T4")
+    def test_sequence_place_cancel_cancel(shop):
+        """SEQ-PLACE-CANCEL-CANCEL: stock is restored exactly once (5, not 7)."""
+        placed_order(shop)
+>       shop.cancel("O1")
+
+tests\test_lifecycle.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001B2CEE041D0>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+- generated xml file: C:\Users\osman\Desktop\Software Testing Project\bookstore-testing-project\mutation\logs\r1_expanded_verify_osman_M18.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_inventory.py::test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-CANCELLED]
+FAILED tests/test_lifecycle.py::test_cancel_placed_order_restores_stock - Val...
+FAILED tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-cancel]
+FAILED tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-ship]
+FAILED tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-cancel]
+FAILED tests/test_lifecycle.py::test_sequence_place_ship_cancel - Failed: DID...
+FAILED tests/test_lifecycle.py::test_sequence_place_cancel_cancel - ValueErro...
+7 failed, 88 passed in 0.14s
