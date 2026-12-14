@@ -1,0 +1,428 @@
+# command : python -m pytest -v -rA --junitxml=evidence/phaseB/10_expanded_vs_original_junit.xml
+# date    : 2026-12-15T00:53:37
+# python  : 3.12.10 (Windows)
+# commit  : 425a9ca
+# exit    : 1
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\bookstore\bookstore_project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\bookstore\bookstore_project
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 95 items
+
+tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-Q-VALID] PASSED [  1%]
+tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-U-VALID] PASSED [  2%]
+tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-K-EXISTS] PASSED [  3%]
+tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-Q-1] PASSED [  4%]
+tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-Q-STOCK-1] PASSED [  5%]
+tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-Q-STOCK] FAILED [  6%]
+tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-U-1] PASSED [  7%]
+tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-ORDER-BASIC] PASSED [  8%]
+tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-ORDER-PREMIUM-10000] FAILED [  9%]
+tests/test_inventory.py::test_second_order_with_new_id_is_accepted PASSED [ 10%]
+tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-Q-NEG] PASSED [ 11%]
+tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-MINUS1] PASSED [ 12%]
+tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-0] PASSED [ 13%]
+tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-Q-OVER] PASSED [ 14%]
+tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-STOCK+1] PASSED [ 15%]
+tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-U-NEG] PASSED [ 16%]
+tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-U-MINUS1] PASSED [ 17%]
+tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-U-0] PASSED [ 18%]
+tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-K-UNKNOWN] PASSED [ 20%]
+tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-K-ZERO] PASSED [ 21%]
+tests/test_inventory.py::test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-PLACED] PASSED [ 22%]
+tests/test_inventory.py::test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-SHIPPED] PASSED [ 23%]
+tests/test_inventory.py::test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-CANCELLED] PASSED [ 24%]
+tests/test_lifecycle.py::test_valid_place_enters_placed_state PASSED     [ 25%]
+tests/test_lifecycle.py::test_invalid_place_leaves_id_unregistered PASSED [ 26%]
+tests/test_lifecycle.py::test_unknown_order_id_raises_key_error[ST-NONE-ship] PASSED [ 27%]
+tests/test_lifecycle.py::test_unknown_order_id_raises_key_error[ST-NONE-cancel] PASSED [ 28%]
+tests/test_lifecycle.py::test_ship_placed_order PASSED                   [ 29%]
+tests/test_lifecycle.py::test_cancel_placed_order_restores_stock PASSED  [ 30%]
+tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-ship] PASSED [ 31%]
+tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-cancel] FAILED [ 32%]
+tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-ship] PASSED [ 33%]
+tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-cancel] PASSED [ 34%]
+tests/test_lifecycle.py::test_sequence_place_ship_cancel FAILED          [ 35%]
+tests/test_lifecycle.py::test_sequence_place_cancel_cancel PASSED        [ 36%]
+tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-none] PASSED [ 37%]
+tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-premium] PASSED [ 38%]
+tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-coupon] PASSED [ 40%]
+tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-none] PASSED [ 41%]
+tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-premium] PASSED [ 42%]
+tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-express] PASSED [ 43%]
+tests/test_pricing.py::test_order_total_rejects_negative_subtotal[EP-NEG-total-none] PASSED [ 44%]
+tests/test_pricing.py::test_order_total_rejects_negative_subtotal[EP-NEG-total-all] PASSED [ 45%]
+tests/test_pricing.py::test_discount_rate_accepts_zero_and_one[BVA-ZERO-discount-none] PASSED [ 46%]
+tests/test_pricing.py::test_discount_rate_accepts_zero_and_one[BVA-ZERO-discount-premium] PASSED [ 47%]
+tests/test_pricing.py::test_discount_rate_accepts_zero_and_one[BVA-ONE-discount-premium] PASSED [ 48%]
+tests/test_pricing.py::test_shipping_fee_accepts_zero_and_one[BVA-ZERO-shipping] PASSED [ 49%]
+tests/test_pricing.py::test_shipping_fee_accepts_zero_and_one[BVA-ONE-shipping] PASSED [ 50%]
+tests/test_pricing.py::test_order_total_of_zero_subtotal_is_shipping_only PASSED [ 51%]
+tests/test_pricing.py::test_discount_rate_partitions[EP-D-E2-premium] PASSED [ 52%]
+tests/test_pricing.py::test_discount_rate_partitions[EP-D-E2-coupon] PASSED [ 53%]
+tests/test_pricing.py::test_discount_rate_partitions[EP-D-E2-none] PASSED [ 54%]
+tests/test_pricing.py::test_discount_rate_partitions[EP-D-E3-premium] PASSED [ 55%]
+tests/test_pricing.py::test_discount_rate_partitions[EP-D-E3-coupon] PASSED [ 56%]
+tests/test_pricing.py::test_discount_rate_partitions[EP-D-E3-none] PASSED [ 57%]
+tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R1] FAILED [ 58%]
+tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R2] FAILED [ 60%]
+tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R3] PASSED [ 61%]
+tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R4] PASSED [ 62%]
+tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R5] PASSED [ 63%]
+tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R6] PASSED [ 64%]
+tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R7] PASSED [ 65%]
+tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R8] PASSED [ 66%]
+tests/test_pricing.py::test_premium_discount_threshold[BVA-D-9999] PASSED [ 67%]
+tests/test_pricing.py::test_premium_discount_threshold[BVA-D-10000] FAILED [ 68%]
+tests/test_pricing.py::test_premium_discount_threshold[BVA-D-10001] PASSED [ 69%]
+tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E4-premium] PASSED [ 70%]
+tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E4-express] PASSED [ 71%]
+tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E4-standard] PASSED [ 72%]
+tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E5-premium-express] PASSED [ 73%]
+tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E5-standard] PASSED [ 74%]
+tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S1] PASSED  [ 75%]
+tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S2] PASSED  [ 76%]
+tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S3] PASSED  [ 77%]
+tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S4] PASSED  [ 78%]
+tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S5] PASSED  [ 80%]
+tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S6] PASSED  [ 81%]
+tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S7] PASSED  [ 82%]
+tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S8] PASSED  [ 83%]
+tests/test_pricing.py::test_free_shipping_threshold[BVA-S-14999] PASSED  [ 84%]
+tests/test_pricing.py::test_free_shipping_threshold[BVA-S-15000] PASSED  [ 85%]
+tests/test_pricing.py::test_free_shipping_threshold[BVA-S-15001] PASSED  [ 86%]
+tests/test_pricing.py::test_order_total_expected_values[TOT-0] PASSED    [ 87%]
+tests/test_pricing.py::test_order_total_expected_values[TOT-1999-C] PASSED [ 88%]
+tests/test_pricing.py::test_order_total_expected_values[TOT-9999-P] PASSED [ 89%]
+tests/test_pricing.py::test_order_total_expected_values[TOT-10000-P] FAILED [ 90%]
+tests/test_pricing.py::test_order_total_expected_values[TOT-10001-PC] PASSED [ 91%]
+tests/test_pricing.py::test_order_total_expected_values[TOT-10000-C] PASSED [ 92%]
+tests/test_pricing.py::test_order_total_expected_values[TOT-10000] PASSED [ 93%]
+tests/test_pricing.py::test_order_total_expected_values[TOT-14999-E] PASSED [ 94%]
+tests/test_pricing.py::test_order_total_expected_values[TOT-14999-PE] PASSED [ 95%]
+tests/test_pricing.py::test_order_total_expected_values[TOT-15000-P] PASSED [ 96%]
+tests/test_pricing.py::test_order_total_expected_values[TOT-15000-CE] PASSED [ 97%]
+tests/test_starter.py::test_standard_shipping PASSED                     [ 98%]
+tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+
+================================== FAILURES ===================================
+____________ test_valid_order_is_placed_and_recorded[BVA-Q-STOCK] _____________
+
+shop = <bookstore.orders.Bookstore object at 0x00000214D64A37D0>, sku = 'A'
+quantity = 5, unit_price = 100, premium = False, total = 1500, stock_after = 0
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+>       returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_inventory.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x00000214D64A37D0>
+order_id = 'O1', sku = 'A', quantity = 5, unit_price = 100, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore\orders.py:15: ValueError
+_______ test_valid_order_is_placed_and_recorded[EP-ORDER-PREMIUM-10000] _______
+
+shop = <bookstore.orders.Bookstore object at 0x00000214D64E8140>, sku = 'B'
+quantity = 2, unit_price = 5000, premium = True, total = 9000, stock_after = 18
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+>       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = <bookstore.orders.Bookstore object at 0x00000214D64E8140>
+order_id = 'O1', returned = 9500, sku = 'B', quantity = 2, total = 9000
+stock_after = 18
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+>       assert returned == total
+E       assert 9500 == 9000
+
+tests\test_inventory.py:12: AssertionError
+_ test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-cancel] _
+
+shop = <bookstore.orders.Bookstore object at 0x00000214D64E93A0>
+snapshot = <function snapshot.<locals>.take at 0x00000214D6525940>
+first = 'ship', second = 'cancel'
+
+    @pytest.mark.parametrize("first, second", [
+        pytest.param("ship", "ship", id="ST-SHIPPED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("ship", "cancel", id="ST-SHIPPED-cancel", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "ship", id="ST-CANCELLED-ship", marks=pytest.mark.req("T1", "T4")),
+        pytest.param("cancel", "cancel", id="ST-CANCELLED-cancel",
+                     marks=pytest.mark.req("T1", "T3", "T4")),
+    ])
+    def test_transition_from_terminal_state_is_rejected_and_changes_nothing(shop, snapshot,
+                                                                            first, second):
+        placed_order(shop)
+        getattr(shop, first)("O1")
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_lifecycle.py:85: Failed
+_______________________ test_sequence_place_ship_cancel _______________________
+
+shop = <bookstore.orders.Bookstore object at 0x00000214D64EB800>
+
+    @pytest.mark.req("T1", "T4")
+    def test_sequence_place_ship_cancel(shop):
+        """SEQ-PLACE-SHIP-CANCEL: a shipped order cannot be cancelled; stock is not returned."""
+        placed_order(shop)
+        shop.ship("O1")
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_lifecycle.py:97: Failed
+_________________ test_discount_rate_decision_table[DT-D-R1] __________________
+
+subtotal = 10000, premium = True, coupon = True, expected = 15
+
+    @pytest.mark.req("P3", "P4")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(10000, T, T, 15, id="DT-D-R1"),
+        pytest.param(10000, T, F, 15, id="DT-D-R2"),
+        pytest.param(10000, F, T, 5, id="DT-D-R3"),
+        pytest.param(10000, F, F, 0, id="DT-D-R4"),
+        pytest.param(9999, T, T, 10, id="DT-D-R5"),
+        pytest.param(9999, T, F, 10, id="DT-D-R6"),
+        pytest.param(9999, F, T, 5, id="DT-D-R7"),
+        pytest.param(9999, F, F, 0, id="DT-D-R8"),
+    ])
+    def test_discount_rate_decision_table(subtotal, premium, coupon, expected):
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, True)
+
+tests\test_pricing.py:105: AssertionError
+_________________ test_discount_rate_decision_table[DT-D-R2] __________________
+
+subtotal = 10000, premium = True, coupon = False, expected = 15
+
+    @pytest.mark.req("P3", "P4")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(10000, T, T, 15, id="DT-D-R1"),
+        pytest.param(10000, T, F, 15, id="DT-D-R2"),
+        pytest.param(10000, F, T, 5, id="DT-D-R3"),
+        pytest.param(10000, F, F, 0, id="DT-D-R4"),
+        pytest.param(9999, T, T, 10, id="DT-D-R5"),
+        pytest.param(9999, T, F, 10, id="DT-D-R6"),
+        pytest.param(9999, F, T, 5, id="DT-D-R7"),
+        pytest.param(9999, F, F, 0, id="DT-D-R8"),
+    ])
+    def test_discount_rate_decision_table(subtotal, premium, coupon, expected):
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, False)
+
+tests\test_pricing.py:105: AssertionError
+________________ test_premium_discount_threshold[BVA-D-10000] _________________
+
+subtotal = 10000, expected = 15
+
+    @pytest.mark.req("P3")
+    @pytest.mark.parametrize("subtotal,expected", [
+        pytest.param(9999, 10, id="BVA-D-9999"),
+        pytest.param(10000, 15, id="BVA-D-10000"),
+        pytest.param(10001, 15, id="BVA-D-10001"),
+    ])
+    def test_premium_discount_threshold(subtotal, expected):
+>       assert discount_rate(subtotal, True, False) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, False)
+
+tests\test_pricing.py:117: AssertionError
+________________ test_order_total_expected_values[TOT-10000-P] ________________
+
+subtotal = 10000, premium = True, coupon = False, express = False
+expected = 9000
+
+    @pytest.mark.req("P6")
+    @pytest.mark.parametrize("subtotal,premium,coupon,express,expected", [
+        pytest.param(0, F, F, F, 1000, id="TOT-0"),
+        pytest.param(1999, F, T, F, 2900, id="TOT-1999-C"),
+        pytest.param(9999, T, F, F, 9500, id="TOT-9999-P"),
+        pytest.param(10000, T, F, F, 9000, id="TOT-10000-P"),
+        pytest.param(10001, T, T, F, 9001, id="TOT-10001-PC"),
+        pytest.param(10000, F, T, F, 10500, id="TOT-10000-C"),
+        pytest.param(10000, F, F, F, 11000, id="TOT-10000"),
+        pytest.param(14999, F, F, T, 16499, id="TOT-14999-E"),
+        pytest.param(14999, T, F, T, 13250, id="TOT-14999-PE"),
+        pytest.param(15000, T, F, F, 12750, id="TOT-15000-P"),
+        pytest.param(15000, F, T, T, 14250, id="TOT-15000-CE"),
+    ])
+    def test_order_total_expected_values(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 9500 == 9000
+E        +  where 9500 = order_total(10000, True, False, False)
+
+tests\test_pricing.py:182: AssertionError
+=================================== PASSES ====================================
+- generated xml file: C:\bookstore\bookstore_project\evidence\phaseB\10_expanded_vs_original_junit.xml -
+=========================== short test summary info ===========================
+PASSED tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-Q-VALID]
+PASSED tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-U-VALID]
+PASSED tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-K-EXISTS]
+PASSED tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-Q-1]
+PASSED tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-Q-STOCK-1]
+PASSED tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-U-1]
+PASSED tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-ORDER-BASIC]
+PASSED tests/test_inventory.py::test_second_order_with_new_id_is_accepted
+PASSED tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-Q-NEG]
+PASSED tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-MINUS1]
+PASSED tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-0]
+PASSED tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-Q-OVER]
+PASSED tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-STOCK+1]
+PASSED tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-U-NEG]
+PASSED tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-U-MINUS1]
+PASSED tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-U-0]
+PASSED tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-K-UNKNOWN]
+PASSED tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-K-ZERO]
+PASSED tests/test_inventory.py::test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-PLACED]
+PASSED tests/test_inventory.py::test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-SHIPPED]
+PASSED tests/test_inventory.py::test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-CANCELLED]
+PASSED tests/test_lifecycle.py::test_valid_place_enters_placed_state
+PASSED tests/test_lifecycle.py::test_invalid_place_leaves_id_unregistered
+PASSED tests/test_lifecycle.py::test_unknown_order_id_raises_key_error[ST-NONE-ship]
+PASSED tests/test_lifecycle.py::test_unknown_order_id_raises_key_error[ST-NONE-cancel]
+PASSED tests/test_lifecycle.py::test_ship_placed_order
+PASSED tests/test_lifecycle.py::test_cancel_placed_order_restores_stock
+PASSED tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-ship]
+PASSED tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-ship]
+PASSED tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-cancel]
+PASSED tests/test_lifecycle.py::test_sequence_place_cancel_cancel
+PASSED tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-none]
+PASSED tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-premium]
+PASSED tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-coupon]
+PASSED tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-none]
+PASSED tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-premium]
+PASSED tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-express]
+PASSED tests/test_pricing.py::test_order_total_rejects_negative_subtotal[EP-NEG-total-none]
+PASSED tests/test_pricing.py::test_order_total_rejects_negative_subtotal[EP-NEG-total-all]
+PASSED tests/test_pricing.py::test_discount_rate_accepts_zero_and_one[BVA-ZERO-discount-none]
+PASSED tests/test_pricing.py::test_discount_rate_accepts_zero_and_one[BVA-ZERO-discount-premium]
+PASSED tests/test_pricing.py::test_discount_rate_accepts_zero_and_one[BVA-ONE-discount-premium]
+PASSED tests/test_pricing.py::test_shipping_fee_accepts_zero_and_one[BVA-ZERO-shipping]
+PASSED tests/test_pricing.py::test_shipping_fee_accepts_zero_and_one[BVA-ONE-shipping]
+PASSED tests/test_pricing.py::test_order_total_of_zero_subtotal_is_shipping_only
+PASSED tests/test_pricing.py::test_discount_rate_partitions[EP-D-E2-premium]
+PASSED tests/test_pricing.py::test_discount_rate_partitions[EP-D-E2-coupon]
+PASSED tests/test_pricing.py::test_discount_rate_partitions[EP-D-E2-none]
+PASSED tests/test_pricing.py::test_discount_rate_partitions[EP-D-E3-premium]
+PASSED tests/test_pricing.py::test_discount_rate_partitions[EP-D-E3-coupon]
+PASSED tests/test_pricing.py::test_discount_rate_partitions[EP-D-E3-none]
+PASSED tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R3]
+PASSED tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R4]
+PASSED tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R5]
+PASSED tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R6]
+PASSED tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R7]
+PASSED tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R8]
+PASSED tests/test_pricing.py::test_premium_discount_threshold[BVA-D-9999]
+PASSED tests/test_pricing.py::test_premium_discount_threshold[BVA-D-10001]
+PASSED tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E4-premium]
+PASSED tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E4-express]
+PASSED tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E4-standard]
+PASSED tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E5-premium-express]
+PASSED tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E5-standard]
+PASSED tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S1]
+PASSED tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S2]
+PASSED tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S3]
+PASSED tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S4]
+PASSED tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S5]
+PASSED tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S6]
+PASSED tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S7]
+PASSED tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S8]
+PASSED tests/test_pricing.py::test_free_shipping_threshold[BVA-S-14999]
+PASSED tests/test_pricing.py::test_free_shipping_threshold[BVA-S-15000]
+PASSED tests/test_pricing.py::test_free_shipping_threshold[BVA-S-15001]
+PASSED tests/test_pricing.py::test_order_total_expected_values[TOT-0]
+PASSED tests/test_pricing.py::test_order_total_expected_values[TOT-1999-C]
+PASSED tests/test_pricing.py::test_order_total_expected_values[TOT-9999-P]
+PASSED tests/test_pricing.py::test_order_total_expected_values[TOT-10001-PC]
+PASSED tests/test_pricing.py::test_order_total_expected_values[TOT-10000-C]
+PASSED tests/test_pricing.py::test_order_total_expected_values[TOT-10000]
+PASSED tests/test_pricing.py::test_order_total_expected_values[TOT-14999-E]
+PASSED tests/test_pricing.py::test_order_total_expected_values[TOT-14999-PE]
+PASSED tests/test_pricing.py::test_order_total_expected_values[TOT-15000-P]
+PASSED tests/test_pricing.py::test_order_total_expected_values[TOT-15000-CE]
+PASSED tests/test_starter.py::test_standard_shipping
+PASSED tests/test_starter.py::test_order_reduces_stock
+FAILED tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-Q-STOCK]
+FAILED tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-ORDER-PREMIUM-10000]
+FAILED tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-cancel]
+FAILED tests/test_lifecycle.py::test_sequence_place_ship_cancel - Failed: DID...
+FAILED tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R1] - as...
+FAILED tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R2] - as...
+FAILED tests/test_pricing.py::test_premium_discount_threshold[BVA-D-10000] - ...
+FAILED tests/test_pricing.py::test_order_total_expected_values[TOT-10000-P]
+======================== 8 failed, 87 passed in 0.26s =========================
