@@ -1,0 +1,33 @@
+execution order: test_cancel_restores_stock -> test_place_reduces_stock -> test_new_store_has_full_stock
+F.F                                                                      [100%]
+================================== FAILURES ===================================
+_________________________ test_cancel_restores_stock __________________________
+
+    def test_cancel_restores_stock():
+>       SHOP.cancel("O1")                    # needs order O1 from the test above
+        ^^^^^^^^^^^^^^^^^
+
+flaky_demo\before\demo_order_dependent.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000025736472330>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+>       order = self.orders[order_id]
+                ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'O1'
+
+bookstore\orders.py:29: KeyError
+________________________ test_new_store_has_full_stock ________________________
+
+    def test_new_store_has_full_stock():
+>       assert SHOP.stock["A"] == 5          # fails if it runs between place and cancel
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert 3 == 5
+
+flaky_demo\before\demo_order_dependent.py:22: AssertionError
+=========================== short test summary info ===========================
+FAILED flaky_demo/before/demo_order_dependent.py::test_cancel_restores_stock
+FAILED flaky_demo/before/demo_order_dependent.py::test_new_store_has_full_stock
+2 failed, 1 passed in 0.04s
