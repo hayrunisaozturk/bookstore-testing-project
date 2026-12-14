@@ -1,0 +1,9 @@
+# Tool problems and troubleshooting
+
+| # | When | Problem / symptom | Cause | Fix | Who |
+|---|---|---|---|---|---|
+| 1 | Step 1, baseline evidence | `run_logged.py` failed on Windows with "No module named pytest" | A bare `python` in the command resolved to the global interpreter, not the virtual environment | `run_logged.py` replaces a leading `python` with `sys.executable` (the active venv interpreter) | Hayrunisa Öztürk |
+| 2 | Step 1, traceability tool | `python tools/traceability.py` failed with "No module named 'tools'", then "No module named 'bookstore'" | The script's folder, not the project root, was on `sys.path` | Added `pythonpath = .` to `pytest.ini`; the tool is run as `python -m tools.traceability` and passes the collector object via `plugins=[...]` | Osman Melih Karadağ (found), both (fixed) |
+| 3 | Step 1, setup | Python code copied from the PDF guide lost its indentation | Copying from PDF does not preserve whitespace | Files were shared as `.py` files instead of copied from the PDF | both |
+| 4 | Step 4, failure analysis | Markdown text pasted into PowerShell caused parse errors | PowerShell tried to run the text as commands | Markdown files are created with Notepad (`notepad <file>`), not pasted into the terminal | Hayrunisa Öztürk |
+| 5 | Step 4, D1 fix | After editing `pricing.py` in Notepad, `git diff` also showed the last line as changed ("No newline at end of file") | The final newline of the file was lost when the content was pasted | Added the final newline back; `git diff` then showed only line 4, so the fix commit changes exactly one line | Hayrunisa Öztürk |
