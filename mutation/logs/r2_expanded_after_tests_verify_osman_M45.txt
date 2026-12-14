@@ -1,0 +1,38 @@
+......F................................................................. [ 70%]
+..............................                                           [100%]
+================================== FAILURES ===================================
+________ test_invalid_transition_error_has_message[MSG-cancel-shipped] ________
+
+shop = <bookstore.orders.Bookstore object at 0x000001E780534CE0>
+event = 'cancel'
+
+    @pytest.mark.req("T1", "T4")
+    @pytest.mark.parametrize("event", [
+        pytest.param("ship", id="MSG-ship-shipped"),
+        pytest.param("cancel", id="MSG-cancel-shipped"),
+    ])
+    def test_invalid_transition_error_has_message(shop, event):
+        shop.place("O1", "A", 1, 100)
+        shop.ship("O1")
+        with pytest.raises(ValueError) as excinfo:
+            getattr(shop, event)("O1")
+>       assert_has_message(excinfo)
+
+tests\test_error_messages.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+excinfo = <ExceptionInfo ValueError('') tblen=2>
+
+    def assert_has_message(excinfo):
+>       assert str(excinfo.value).strip() != ""
+E       AssertionError: assert '' != ''
+E        +  where '' = <built-in method strip of str object at 0x00007FF9875C9CA0>()
+E        +    where <built-in method strip of str object at 0x00007FF9875C9CA0> = ''.strip
+E        +      where '' = str(ValueError(''))
+E        +        where ValueError('') = <ExceptionInfo ValueError('') tblen=2>.value
+
+tests\test_error_messages.py:14: AssertionError
+- generated xml file: C:\Users\osman\Desktop\Software Testing Project\bookstore-testing-project\mutation\logs\r2_expanded_after_tests_verify_osman_M45.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_error_messages.py::test_invalid_transition_error_has_message[MSG-cancel-shipped]
+1 failed, 101 passed in 0.17s

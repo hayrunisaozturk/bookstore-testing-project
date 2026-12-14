@@ -1,0 +1,44 @@
+..................................F.....F............................... [ 70%]
+..............................                                           [100%]
+================================== FAILURES ===================================
+___________________________ test_ship_placed_order ____________________________
+
+shop = <bookstore.orders.Bookstore object at 0x00000243DAF35BB0>
+
+    @pytest.mark.req("T1", "T2")
+    def test_ship_placed_order(shop):
+        """ST-PLACED-ship: PLACED -> SHIPPED, stock unchanged."""
+        placed_order(shop)
+        shop.ship("O1")
+>       assert shop.orders["O1"] == {"sku": "A", "quantity": 2, "total": 3000,
+                                     "status": "SHIPPED"}
+E       AssertionError: assert {'quantity': ...'total': 3000} == {'quantity': ...'total': 3000}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'status': ''} != {'status': 'SHIPPED'}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:57: AssertionError
+_______________________ test_sequence_place_ship_cancel _______________________
+
+shop = <bookstore.orders.Bookstore object at 0x00000243DAF356D0>
+
+    @pytest.mark.req("T1", "T4")
+    def test_sequence_place_ship_cancel(shop):
+        """SEQ-PLACE-SHIP-CANCEL: a shipped order cannot be cancelled; stock is not returned."""
+        placed_order(shop)
+        shop.ship("O1")
+        with pytest.raises(ValueError):
+            shop.cancel("O1")
+>       assert shop.orders["O1"]["status"] == "SHIPPED"
+E       AssertionError: assert '' == 'SHIPPED'
+E         
+E         - SHIPPED
+
+tests\test_lifecycle.py:99: AssertionError
+- generated xml file: C:\Users\osman\Desktop\Software Testing Project\bookstore-testing-project\mutation\logs\r2_expanded_after_tests_verify_osman_M37.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_lifecycle.py::test_ship_placed_order - AssertionError: asse...
+FAILED tests/test_lifecycle.py::test_sequence_place_ship_cancel - AssertionEr...
+2 failed, 100 passed in 0.15s
