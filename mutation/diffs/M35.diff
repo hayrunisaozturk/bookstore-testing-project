@@ -1,0 +1,11 @@
+--- a/bookstore/orders.py
++++ b/bookstore/orders.py
+@@ -6,7 +6,7 @@
+         self.orders = {}
+ 
+     def place(self, order_id, sku, quantity, unit_price, premium=False,
+-              coupon=False, express=False):
++              coupon=False, express=True):
+         if order_id in self.orders:
+             raise ValueError('duplicate order')
+         if sku not in self.stock or quantity <= 0 or unit_price <= 0:

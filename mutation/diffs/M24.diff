@@ -1,0 +1,11 @@
+--- a/bookstore/pricing.py
++++ b/bookstore/pricing.py
+@@ -7,7 +7,7 @@
+         return 10
+     if coupon:
+         return 5
+-    return 0
++    return 1
+ 
+ 
+ def shipping_fee(subtotal, premium, express):

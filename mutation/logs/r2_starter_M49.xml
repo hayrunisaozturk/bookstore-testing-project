@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.073" timestamp="2026-12-15T02:34:47.408786+03:00" hostname="DESKTOP-D6PUGD0"><testcase classname="tests.test_starter" name="test_standard_shipping" time="0.000" /><testcase classname="tests.test_starter" name="test_order_reduces_stock" time="0.000"><failure message="ValueError: invalid order">def test_order_reduces_stock():
+        shop = Bookstore({'A': 5})
+&gt;       shop.place('O1', 'A', 2, 2000)
+
+tests\test_starter.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000001E0FE648050&gt;
+order_id = 'O1', sku = 'A', quantity = 2, unit_price = 2000, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku in self.stock or quantity &lt;= 0 or unit_price &lt;= 0:
+&gt;           raise ValueError('invalid order')
+E           ValueError: invalid order
+
+bookstore\orders.py:13: ValueError</failure></testcase></testsuite></testsuites>

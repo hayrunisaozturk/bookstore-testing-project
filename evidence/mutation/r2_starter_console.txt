@@ -1,0 +1,45 @@
+# command : python mutation/run_mutants.py --suite starter --round 2 --mutants mutation/mutants_round2.json
+# date    : 2026-12-15T02:34:49
+# python  : 3.12.10 (Windows)
+# commit  : 31ac587
+# exit    : 0
+
+M20  bookstore/pricing.py:2                     'subtotal < 0' -> 'subtotal < 1'                   SURVIVED   (0 failing tests)
+M21  bookstore/pricing.py:4                         '>= 10000' -> '>= 10001'                       SURVIVED   (0 failing tests)
+M22  bookstore/pricing.py:7                        'return 10' -> 'return 11'                      SURVIVED   (0 failing tests)
+M23  bookstore/pricing.py:9                         'return 5' -> 'return 6'                       SURVIVED   (0 failing tests)
+M24  bookstore/pricing.py:10                        'return 0' -> 'return 1'                       SURVIVED   (0 failing tests)
+M25  bookstore/pricing.py:14                    'subtotal < 0' -> 'subtotal < 1'                   SURVIVED   (0 failing tests)
+M26  bookstore/pricing.py:16                        '>= 15000' -> '>= 15001'                       SURVIVED   (0 failing tests)
+M27  bookstore/pricing.py:17                        'return 0' -> 'return 1'                       SURVIVED   (0 failing tests)
+M28  bookstore/pricing.py:21                     'return 1500' -> 'return 1501'                    SURVIVED   (0 failing tests)
+M29  bookstore/pricing.py:22                     'return 1000' -> 'return 1001'                    KILLED     (1 failing tests)
+M30  bookstore/pricing.py:26                          '// 100' -> '// 101'                         SURVIVED   (0 failing tests)
+M31  bookstore/orders.py:12                   'quantity <= 0' -> 'quantity <= 1'                  SURVIVED   (0 failing tests)
+M32  bookstore/orders.py:12                 'unit_price <= 0' -> 'unit_price <= 1'                SURVIVED   (0 failing tests)
+M33  bookstore/orders.py:8                    'premium=False' -> 'premium=True'                   SURVIVED   (0 failing tests)
+M34  bookstore/orders.py:9                     'coupon=False' -> 'coupon=True'                    SURVIVED   (0 failing tests)
+M35  bookstore/orders.py:9                    'express=False' -> 'express=True'                   SURVIVED   (0 failing tests)
+M36  bookstore/orders.py:19              "'status': 'PLACED'" -> "'status': ''"                   SURVIVED   (0 failing tests)
+M37  bookstore/orders.py:26                       "'SHIPPED'" -> "''"                             SURVIVED   (0 failing tests)
+M38  bookstore/orders.py:33                     "'CANCELLED'" -> "''"                             SURVIVED   (0 failing tests)
+M39  bookstore/pricing.py:3              "'negative subtotal'" -> "''"                             SURVIVED   (0 failing tests)
+M40  bookstore/pricing.py:15             "'negative subtotal'" -> "''"                             SURVIVED   (0 failing tests)
+M41  bookstore/orders.py:11               "'duplicate order'" -> "''"                             SURVIVED   (0 failing tests)
+M42  bookstore/orders.py:13                 "'invalid order'" -> "''"                             SURVIVED   (0 failing tests)
+M43  bookstore/orders.py:15            "'insufficient stock'" -> "''"                             SURVIVED   (0 failing tests)
+M44  bookstore/orders.py:25            "'invalid transition'" -> "''"                             SURVIVED   (0 failing tests)
+M45  bookstore/orders.py:31            "'invalid transition'" -> "''"                             SURVIVED   (0 failing tests)
+M46  bookstore/pricing.py:6                      'if premium:' -> 'if not premium:'                SURVIVED   (0 failing tests)
+M47  bookstore/pricing.py:18                     'if premium:' -> 'if not premium:'                KILLED     (1 failing tests)
+M48  bookstore/orders.py:10         'order_id in self.orders' -> 'order_id not in self.orders'    KILLED     (1 failing tests)
+M49  bookstore/orders.py:12           'sku not in self.stock' -> 'sku in self.stock'              KILLED     (1 failing tests)
+M50  bookstore/orders.py:12                     'or quantity' -> 'and quantity'                   SURVIVED   (0 failing tests)
+M51  bookstore/orders.py:12                   'or unit_price' -> 'and unit_price'                 SURVIVED   (0 failing tests)
+M52  bookstore/pricing.py:26        'subtotal * discount_rate' -> 'subtotal + discount_rate'       SURVIVED   (0 failing tests)
+M53  bookstore/pricing.py:27                  '+ shipping_fee' -> '- shipping_fee'                 SURVIVED   (0 failing tests)
+M54  bookstore/orders.py:16           'quantity * unit_price' -> 'quantity + unit_price'          SURVIVED   (0 failing tests)
+
+**Score = killed / (killed + non-equivalent survived) = 4 / 35 = 11.4%**  
+Killed 4, survived (non-equivalent) 31, equivalent 0, invalid 0, timeout 0, total 35.
+[saved to mutation/results/r2_starter.md and .csv]
