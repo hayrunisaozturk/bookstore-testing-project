@@ -49,5 +49,5 @@ $env:SHUFFLE_SEED = "1"; python -m pytest flaky_demo/before/demo_order_dependent
 
 ## Why it is not in the final suite
 
-1. `pytest.ini` sets `testpaths = tests`, so `pytest` without arguments (and CI) only collects `tests/`: `evidence/flaky/collect_final_suite.txt` lists 95 tests and no demo file.
+1. `pytest.ini` sets `testpaths = tests`, so `pytest` without arguments (and CI) only collects `tests/`: `evidence/flaky/collect_final_suite.txt` lists the final 102 tests and no demo file.
 2. The demo files are named `demo_*.py`, not `test_*.py`, so even `pytest flaky_demo` collects nothing: `evidence/flaky/pytest_flaky_dir.txt` shows `collected 0 items` / `no tests ran`. The demo only runs when a file path is given explicitly.

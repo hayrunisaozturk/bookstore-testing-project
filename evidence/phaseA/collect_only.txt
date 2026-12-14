@@ -1,9 +1,16 @@
 # command : python -m pytest --collect-only -q
-# date    : 2026-12-15T00:41:55
+# date    : 2026-12-15T02:42:54
 # python  : 3.12.10 (Windows)
-# commit  : 403c7e6
+# commit  : 28a5641
 # exit    : 0
 
+tests/test_error_messages.py::test_negative_subtotal_error_has_message[MSG-discount-negative]
+tests/test_error_messages.py::test_negative_subtotal_error_has_message[MSG-shipping-negative]
+tests/test_error_messages.py::test_duplicate_order_error_has_message
+tests/test_error_messages.py::test_invalid_order_error_has_message
+tests/test_error_messages.py::test_insufficient_stock_error_has_message
+tests/test_error_messages.py::test_invalid_transition_error_has_message[MSG-ship-shipped]
+tests/test_error_messages.py::test_invalid_transition_error_has_message[MSG-cancel-shipped]
 tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-Q-VALID]
 tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-U-VALID]
 tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-K-EXISTS]
@@ -100,4 +107,4 @@ tests/test_pricing.py::test_order_total_expected_values[TOT-15000-CE]
 tests/test_starter.py::test_standard_shipping
 tests/test_starter.py::test_order_reduces_stock
 
-95 tests collected in 0.01s
+102 tests collected in 0.02s

@@ -1,0 +1,119 @@
+...F...............F.....F.....F........................................ [ 70%]
+..............................                                           [100%]
+================================== FAILURES ===================================
+____________________ test_invalid_order_error_has_message _____________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000016EB8A74530>
+
+    @pytest.mark.req("O2", "O6")
+    def test_invalid_order_error_has_message(shop):
+        with pytest.raises(ValueError) as excinfo:
+>           shop.place("O1", "X", 1, 100)
+
+tests\test_error_messages.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000016EB8A74530>
+order_id = 'O1', sku = 'X', quantity = 1, unit_price = 100, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock and quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+>       if quantity > self.stock[sku]:
+                      ^^^^^^^^^^^^^^^
+E       KeyError: 'X'
+
+bookstore\orders.py:14: KeyError
+_____ test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-0] ______
+
+shop = <bookstore.orders.Bookstore object at 0x0000016EB8A757F0>
+snapshot = <function snapshot.<locals>.take at 0x0000016EB8A18220>, sku = 'A'
+quantity = 0, unit_price = 100
+
+    @pytest.mark.parametrize("sku, quantity, unit_price", [
+        pytest.param("A", -1, 100, id="EP-Q-NEG", marks=pytest.mark.req("O3", "O6")),
+        pytest.param("A", -1, 100, id="BVA-Q-MINUS1", marks=pytest.mark.req("O3", "O6")),
+        pytest.param("A", 0, 100, id="BVA-Q-0", marks=pytest.mark.req("O3", "O6")),
+        pytest.param("A", 6, 100, id="EP-Q-OVER", marks=pytest.mark.req("O5", "O6")),
+        pytest.param("A", 6, 100, id="BVA-Q-STOCK+1", marks=pytest.mark.req("O5", "O6")),
+        pytest.param("A", 1, -1, id="EP-U-NEG", marks=pytest.mark.req("O4", "O6")),
+        pytest.param("A", 1, -1, id="BVA-U-MINUS1", marks=pytest.mark.req("O4", "O6")),
+        pytest.param("A", 1, 0, id="BVA-U-0", marks=pytest.mark.req("O4", "O6")),
+        pytest.param("X", 1, 100, id="EP-K-UNKNOWN", marks=pytest.mark.req("O2", "O6")),
+        pytest.param("Z", 1, 100, id="EP-K-ZERO", marks=pytest.mark.req("O5", "O6")),
+    ])
+    def test_invalid_order_raises_value_error_and_changes_nothing(shop, snapshot, sku,
+                                                                  quantity, unit_price):
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_inventory.py:75: Failed
+___ test_invalid_order_raises_value_error_and_changes_nothing[EP-K-UNKNOWN] ___
+
+shop = <bookstore.orders.Bookstore object at 0x0000016EB8A76390>
+snapshot = <function snapshot.<locals>.take at 0x0000016EB8A189A0>, sku = 'X'
+quantity = 1, unit_price = 100
+
+    @pytest.mark.parametrize("sku, quantity, unit_price", [
+        pytest.param("A", -1, 100, id="EP-Q-NEG", marks=pytest.mark.req("O3", "O6")),
+        pytest.param("A", -1, 100, id="BVA-Q-MINUS1", marks=pytest.mark.req("O3", "O6")),
+        pytest.param("A", 0, 100, id="BVA-Q-0", marks=pytest.mark.req("O3", "O6")),
+        pytest.param("A", 6, 100, id="EP-Q-OVER", marks=pytest.mark.req("O5", "O6")),
+        pytest.param("A", 6, 100, id="BVA-Q-STOCK+1", marks=pytest.mark.req("O5", "O6")),
+        pytest.param("A", 1, -1, id="EP-U-NEG", marks=pytest.mark.req("O4", "O6")),
+        pytest.param("A", 1, -1, id="BVA-U-MINUS1", marks=pytest.mark.req("O4", "O6")),
+        pytest.param("A", 1, 0, id="BVA-U-0", marks=pytest.mark.req("O4", "O6")),
+        pytest.param("X", 1, 100, id="EP-K-UNKNOWN", marks=pytest.mark.req("O2", "O6")),
+        pytest.param("Z", 1, 100, id="EP-K-ZERO", marks=pytest.mark.req("O5", "O6")),
+    ])
+    def test_invalid_order_raises_value_error_and_changes_nothing(shop, snapshot, sku,
+                                                                  quantity, unit_price):
+        before = snapshot(shop)
+        with pytest.raises(ValueError):
+>           shop.place("O1", sku, quantity, unit_price)
+
+tests\test_inventory.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000016EB8A76390>
+order_id = 'O1', sku = 'X', quantity = 1, unit_price = 100, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock and quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+>       if quantity > self.stock[sku]:
+                      ^^^^^^^^^^^^^^^
+E       KeyError: 'X'
+
+bookstore\orders.py:14: KeyError
+__________________ test_invalid_place_leaves_id_unregistered __________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000016EB8A77380>
+snapshot = <function snapshot.<locals>.take at 0x0000016EB8A191C0>
+
+    @pytest.mark.req("O6")
+    def test_invalid_place_leaves_id_unregistered(shop, snapshot):
+        """ST-NONE-place-invalid: the ID stays unregistered and nothing changes."""
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_lifecycle.py:31: Failed
+- generated xml file: C:\Users\osman\Desktop\Software Testing Project\bookstore-testing-project\mutation\logs\r2_expanded_after_tests_verify_osman_M50.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_error_messages.py::test_invalid_order_error_has_message - K...
+FAILED tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-0]
+FAILED tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-K-UNKNOWN]
+FAILED tests/test_lifecycle.py::test_invalid_place_leaves_id_unregistered - F...
+4 failed, 98 passed in 0.15s

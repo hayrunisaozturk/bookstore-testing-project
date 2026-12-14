@@ -1,0 +1,4 @@
+........................................................................ [ 70%]
+..............................                                           [100%]
+- generated xml file: C:\Users\osman\Desktop\Software Testing Project\bookstore-testing-project\mutation\logs\r2_expanded_after_tests_verify_osman_baseline.xml -
+102 passed in 0.19s

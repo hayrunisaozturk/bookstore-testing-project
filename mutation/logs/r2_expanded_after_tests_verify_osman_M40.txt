@@ -1,0 +1,35 @@
+.F...................................................................... [ 70%]
+..............................                                           [100%]
+================================== FAILURES ===================================
+_______ test_negative_subtotal_error_has_message[MSG-shipping-negative] _______
+
+func = <function shipping_fee at 0x000002B80594F560>
+
+    @pytest.mark.req("P1")
+    @pytest.mark.parametrize("func", [
+        pytest.param(discount_rate, id="MSG-discount-negative"),
+        pytest.param(shipping_fee, id="MSG-shipping-negative"),
+    ])
+    def test_negative_subtotal_error_has_message(func):
+        with pytest.raises(ValueError) as excinfo:
+            func(-1, False, False)
+>       assert_has_message(excinfo)
+
+tests\test_error_messages.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+excinfo = <ExceptionInfo ValueError('') tblen=2>
+
+    def assert_has_message(excinfo):
+>       assert str(excinfo.value).strip() != ""
+E       AssertionError: assert '' != ''
+E        +  where '' = <built-in method strip of str object at 0x00007FF9875C9CA0>()
+E        +    where <built-in method strip of str object at 0x00007FF9875C9CA0> = ''.strip
+E        +      where '' = str(ValueError(''))
+E        +        where ValueError('') = <ExceptionInfo ValueError('') tblen=2>.value
+
+tests\test_error_messages.py:14: AssertionError
+- generated xml file: C:\Users\osman\Desktop\Software Testing Project\bookstore-testing-project\mutation\logs\r2_expanded_after_tests_verify_osman_M40.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_error_messages.py::test_negative_subtotal_error_has_message[MSG-shipping-negative]
+1 failed, 101 passed in 0.14s
