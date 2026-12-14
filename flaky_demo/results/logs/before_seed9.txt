@@ -1,0 +1,14 @@
+execution order: test_place_reduces_stock -> test_new_store_has_full_stock -> test_cancel_restores_stock
+.F.                                                                      [100%]
+================================== FAILURES ===================================
+________________________ test_new_store_has_full_stock ________________________
+
+    def test_new_store_has_full_stock():
+>       assert SHOP.stock["A"] == 5          # fails if it runs between place and cancel
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert 3 == 5
+
+flaky_demo\before\demo_order_dependent.py:22: AssertionError
+=========================== short test summary info ===========================
+FAILED flaky_demo/before/demo_order_dependent.py::test_new_store_has_full_stock
+1 failed, 2 passed in 0.03s
