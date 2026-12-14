@@ -1,0 +1,502 @@
+﻿test	Set up job	´╗┐2026-12-14T23:18:13.2097413Z Current runner version: '2.338.2'
+test	Set up job	2026-12-14T23:18:13.2124698Z ##[group]Runner Image Provisioner
+test	Set up job	2026-12-14T23:18:13.2125410Z Hosted Compute Agent
+test	Set up job	2026-12-14T23:18:13.2126095Z Version: 20261111.635
+test	Set up job	2026-12-14T23:18:13.2126538Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+test	Set up job	2026-12-14T23:18:13.2127100Z Build Date: 2026-11-11T01:49:01Z
+test	Set up job	2026-12-14T23:18:13.2127646Z Worker ID: {cb377144-6f5c-4439-92c6-762895a4b49c}
+test	Set up job	2026-12-14T23:18:13.2128164Z Region: centralus
+test	Set up job	2026-12-14T23:18:13.2128568Z Cloud: Azure
+test	Set up job	2026-12-14T23:18:13.2128947Z ##[endgroup]
+test	Set up job	2026-12-14T23:18:13.2129993Z ##[group]Operating System
+test	Set up job	2026-12-14T23:18:13.2130412Z Ubuntu
+test	Set up job	2026-12-14T23:18:13.2130770Z 26.04.1
+test	Set up job	2026-12-14T23:18:13.2131180Z LTS
+test	Set up job	2026-12-14T23:18:13.2131547Z ##[endgroup]
+test	Set up job	2026-12-14T23:18:13.2131954Z ##[group]Runner Image
+test	Set up job	2026-12-14T23:18:13.2132446Z Image: ubuntu-26.04
+test	Set up job	2026-12-14T23:18:13.2132832Z Version: 20261129.15.1
+test	Set up job	2026-12-14T23:18:13.2133583Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+test	Set up job	2026-12-14T23:18:13.2134749Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+test	Set up job	2026-12-14T23:18:13.2135475Z ##[endgroup]
+test	Set up job	2026-12-14T23:18:13.2136599Z ##[group]GITHUB_TOKEN Permissions
+test	Set up job	2026-12-14T23:18:13.2138045Z Contents: read
+test	Set up job	2026-12-14T23:18:13.2138882Z Metadata: read
+test	Set up job	2026-12-14T23:18:13.2139319Z Packages: read
+test	Set up job	2026-12-14T23:18:13.2139769Z ##[endgroup]
+test	Set up job	2026-12-14T23:18:13.2141373Z Secret source: Actions
+test	Set up job	2026-12-14T23:18:13.2141975Z Cache mode: write
+test	Set up job	2026-12-14T23:18:13.2142722Z Prepare workflow directory
+test	Set up job	2026-12-14T23:18:13.2418141Z Prepare all required actions
+test	Set up job	2026-12-14T23:18:13.2499176Z Getting action download info
+test	Set up job	2026-12-14T23:18:13.6198080Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+test	Set up job	2026-12-14T23:18:13.6999954Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+test	Set up job	2026-12-14T23:18:13.8287742Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+test	Set up job	2026-12-14T23:18:14.0434414Z Complete job name: test
+test	Run actions/checkout@v4	´╗┐2026-12-14T23:18:14.1073727Z ##[group]Run actions/checkout@v4
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1074638Z with:
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1075230Z   repository: hayrunisaozturk/bookstore-testing-project
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1080190Z   token: ***
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1080682Z   ssh-strict: true
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1081171Z   ssh-user: git
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1081586Z   persist-credentials: true
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1081933Z   clean: true
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1082253Z   sparse-checkout-cone-mode: true
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1082635Z   fetch-depth: 1
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1082946Z   fetch-tags: false
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1083283Z   show-progress: true
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1083610Z   lfs: false
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1083919Z   submodules: false
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1084249Z   set-safe-directory: true
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1084616Z   allow-unsafe-pr-checkout: false
+test	Run actions/checkout@v4	2026-12-14T23:18:14.1085241Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9840976Z Syncing repository: hayrunisaozturk/bookstore-testing-project
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9843236Z ##[group]Getting Git version info
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9844676Z Working directory is '/home/runner/work/bookstore-testing-project/bookstore-testing-project'
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9846804Z [command]/usr/bin/git version
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9847550Z git version 2.56.1
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9850059Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9855083Z Temporarily overriding HOME='/home/runner/work/_temp/dde28ee0-f264-4d00-ba8a-437fb7ce7dd0' before making global git config changes
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9857802Z Adding repository directory to the temporary git global config as a safe directory
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9860236Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bookstore-testing-project/bookstore-testing-project
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9864191Z Deleting the contents of '/home/runner/work/bookstore-testing-project/bookstore-testing-project'
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9866823Z ##[group]Initializing the repository
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9868909Z [command]/usr/bin/git init /home/runner/work/bookstore-testing-project/bookstore-testing-project
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9871099Z hint: Using 'master' as the name for the initial branch. This default branch name
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9872979Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9874822Z hint: to use in all of your new repositories, which will suppress this warning,
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9876483Z hint: call:
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9877295Z hint:
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9878258Z hint: 	git config --global init.defaultBranch <name>
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9879483Z hint:
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9880645Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9882474Z hint: 'development'. The just-created branch can be renamed via this command:
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9883966Z hint:
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9884779Z hint: 	git branch -m <name>
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9885842Z hint:
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9887056Z hint: Disable this message with "git config set advice.defaultBranchName false"
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9889376Z Initialized empty Git repository in /home/runner/work/bookstore-testing-project/bookstore-testing-project/.git/
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9892872Z [command]/usr/bin/git remote add origin https://github.com/hayrunisaozturk/bookstore-testing-project
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9896058Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9897301Z ##[group]Disabling automatic garbage collection
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9898608Z [command]/usr/bin/git config --local gc.auto 0
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9900968Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9902105Z ##[group]Setting up auth
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9903272Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9906989Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9910826Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9915122Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9919455Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9922545Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9925905Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9928759Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9929938Z ##[group]Fetching the repository
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9932245Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9a1c6ac0639e3d3ccfd25bc7308ced8651c80240:refs/remotes/origin/ci-fault-demo
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9934825Z From https://github.com/hayrunisaozturk/bookstore-testing-project
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9936445Z  * [new ref]         9a1c6ac0639e3d3ccfd25bc7308ced8651c80240 -> origin/ci-fault-demo
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9939089Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9940286Z ##[group]Determining the checkout info
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9941649Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9942443Z [command]/usr/bin/git sparse-checkout disable
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9944666Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9947303Z ##[group]Checking out the ref
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9948713Z [command]/usr/bin/git checkout --progress --force -B ci-fault-demo refs/remotes/origin/ci-fault-demo
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9950240Z Switched to a new branch 'ci-fault-demo'
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9951380Z branch 'ci-fault-demo' set up to track 'origin/ci-fault-demo'.
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9953731Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9955652Z [command]/usr/bin/git log -1 --format=%H
+test	Run actions/checkout@v4	2026-12-14T23:18:14.9956782Z 9a1c6ac0639e3d3ccfd25bc7308ced8651c80240
+test	Run actions/setup-python@v5	´╗┐2026-12-14T23:18:15.0212215Z ##[group]Run actions/setup-python@v5
+test	Run actions/setup-python@v5	2026-12-14T23:18:15.0213152Z with:
+test	Run actions/setup-python@v5	2026-12-14T23:18:15.0213764Z   python-version: 3.12
+test	Run actions/setup-python@v5	2026-12-14T23:18:15.0214459Z   check-latest: false
+test	Run actions/setup-python@v5	2026-12-14T23:18:15.0221072Z   token: ***
+test	Run actions/setup-python@v5	2026-12-14T23:18:15.0221707Z   update-environment: true
+test	Run actions/setup-python@v5	2026-12-14T23:18:15.0222442Z   allow-prereleases: false
+test	Run actions/setup-python@v5	2026-12-14T23:18:15.0223185Z   freethreaded: false
+test	Run actions/setup-python@v5	2026-12-14T23:18:15.0223836Z ##[endgroup]
+test	Run actions/setup-python@v5	2026-12-14T23:18:15.1280516Z ##[group]Installed versions
+test	Run actions/setup-python@v5	2026-12-14T23:18:15.1387536Z (node:2079) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test	Run actions/setup-python@v5	2026-12-14T23:18:15.1393368Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test	Run actions/setup-python@v5	2026-12-14T23:18:15.1395297Z Successfully set up CPython (3.12.16)
+test	Run actions/setup-python@v5	2026-12-14T23:18:15.1397334Z ##[endgroup]
+test	Run python -m pip install -r requirements.txt	´╗┐2026-12-14T23:18:15.1722192Z ##[group]Run python -m pip install -r requirements.txt
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:15.1724099Z ^[[36;1mpython -m pip install -r requirements.txt^[[0m
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:15.1794496Z shell: /usr/bin/bash -e {0}
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:15.1795885Z env:
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:15.1797061Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:15.1798998Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:15.1800909Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:15.1802093Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:15.1803365Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:15.1804825Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:15.1806421Z ##[endgroup]
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.1541517Z Collecting pytest<9,>=8 (from -r requirements.txt (line 1))
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.1542138Z   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.1542725Z Collecting pytest-cov<8,>=5 (from -r requirements.txt (line 2))
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.1543262Z   Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.1543817Z Collecting iniconfig>=1 (from pytest<9,>=8->-r requirements.txt (line 1))
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.1544367Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.1571976Z Collecting packaging>=20 (from pytest<9,>=8->-r requirements.txt (line 1))
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.1672918Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.1837892Z Collecting pluggy<2,>=1.5 (from pytest<9,>=8->-r requirements.txt (line 1))
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.1938952Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.2150095Z Collecting pygments>=2.7.2 (from pytest<9,>=8->-r requirements.txt (line 1))
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.2248615Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.5438515Z Collecting coverage>=7.10.6 (from coverage[toml]>=7.10.6->pytest-cov<8,>=5->-r requirements.txt (line 2))
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.5541092Z   Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.5694650Z Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.6017497Z Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.6133691Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.6250280Z Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.6379648Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.6496656Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.6616418Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.6863709Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 1.3/1.3 MB 49.4 MB/s  0:00:00
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:16.7429368Z Installing collected packages: pygments, pluggy, packaging, iniconfig, coverage, pytest, pytest-cov
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:17.7446936Z 
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:17.7452278Z Successfully installed coverage-7.18.0 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-8.4.2 pytest-cov-7.1.0
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:17.7460411Z 
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:17.7461075Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+test	Run python -m pip install -r requirements.txt	2026-12-14T23:18:17.7474497Z [notice] To update, run: pip install --upgrade pip
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	´╗┐2026-12-14T23:18:17.8103337Z ##[group]Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:17.8103892Z ^[[36;1mpython -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml^[[0m
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:17.8134527Z shell: /usr/bin/bash -e {0}
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:17.8134707Z env:
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:17.8134938Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:17.8135226Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:17.8135505Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:17.8135997Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:17.8136248Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:17.8136509Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:17.8136729Z ##[endgroup]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.2487987Z ============================= test session starts ==============================
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.2507027Z platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.2510572Z cachedir: .pytest_cache
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.2526245Z rootdir: /home/runner/work/bookstore-testing-project/bookstore-testing-project
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.2534374Z configfile: pytest.ini
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.2555175Z testpaths: tests
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.2555893Z plugins: cov-7.1.0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3103369Z collecting ... collected 95 items
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3104044Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3122897Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-Q-VALID] PASSED [  1%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3146317Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-U-VALID] PASSED [  2%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3166725Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-K-EXISTS] PASSED [  3%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3167747Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-Q-1] PASSED [  4%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3186480Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-Q-STOCK-1] PASSED [  5%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3206272Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-Q-STOCK] PASSED [  6%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3207257Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-U-1] PASSED [  7%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3226376Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-ORDER-BASIC] PASSED [  8%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3246346Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-ORDER-PREMIUM-10000] PASSED [  9%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3266190Z tests/test_inventory.py::test_second_order_with_new_id_is_accepted PASSED [ 10%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3267234Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-Q-NEG] PASSED [ 11%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3286379Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-MINUS1] PASSED [ 12%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3295329Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-0] PASSED [ 13%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3316466Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-Q-OVER] PASSED [ 14%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3317829Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-STOCK+1] PASSED [ 15%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3336313Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-U-NEG] PASSED [ 16%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3356366Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-U-MINUS1] PASSED [ 17%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3357564Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-U-0] PASSED [ 18%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3384955Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-K-UNKNOWN] PASSED [ 20%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3394846Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-K-ZERO] PASSED [ 21%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3396278Z tests/test_inventory.py::test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-PLACED] PASSED [ 22%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3406936Z tests/test_inventory.py::test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-SHIPPED] PASSED [ 23%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3415479Z tests/test_inventory.py::test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-CANCELLED] PASSED [ 24%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3423571Z tests/test_lifecycle.py::test_valid_place_enters_placed_state PASSED     [ 25%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3432270Z tests/test_lifecycle.py::test_invalid_place_leaves_id_unregistered PASSED [ 26%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3441762Z tests/test_lifecycle.py::test_unknown_order_id_raises_key_error[ST-NONE-ship] PASSED [ 27%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3466235Z tests/test_lifecycle.py::test_unknown_order_id_raises_key_error[ST-NONE-cancel] PASSED [ 28%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3466938Z tests/test_lifecycle.py::test_ship_placed_order PASSED                   [ 29%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3496261Z tests/test_lifecycle.py::test_cancel_placed_order_restores_stock PASSED  [ 30%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3501895Z tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-ship] PASSED [ 31%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3523728Z tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-cancel] PASSED [ 32%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3525002Z tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-ship] PASSED [ 33%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3543207Z tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-cancel] PASSED [ 34%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3544247Z tests/test_lifecycle.py::test_sequence_place_ship_cancel PASSED          [ 35%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3554426Z tests/test_lifecycle.py::test_sequence_place_cancel_cancel PASSED        [ 36%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3563329Z tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-none] PASSED [ 37%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3571890Z tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-premium] PASSED [ 38%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3580278Z tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-coupon] PASSED [ 40%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3588734Z tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-none] PASSED [ 41%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3597226Z tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-premium] PASSED [ 42%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3605743Z tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-express] PASSED [ 43%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3614419Z tests/test_pricing.py::test_order_total_rejects_negative_subtotal[EP-NEG-total-none] PASSED [ 44%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3624247Z tests/test_pricing.py::test_order_total_rejects_negative_subtotal[EP-NEG-total-all] PASSED [ 45%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3633317Z tests/test_pricing.py::test_discount_rate_accepts_zero_and_one[BVA-ZERO-discount-none] PASSED [ 46%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3642157Z tests/test_pricing.py::test_discount_rate_accepts_zero_and_one[BVA-ZERO-discount-premium] PASSED [ 47%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3651023Z tests/test_pricing.py::test_discount_rate_accepts_zero_and_one[BVA-ONE-discount-premium] PASSED [ 48%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3660030Z tests/test_pricing.py::test_shipping_fee_accepts_zero_and_one[BVA-ZERO-shipping] PASSED [ 49%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3668935Z tests/test_pricing.py::test_shipping_fee_accepts_zero_and_one[BVA-ONE-shipping] PASSED [ 50%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3676360Z tests/test_pricing.py::test_order_total_of_zero_subtotal_is_shipping_only PASSED [ 51%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3685967Z tests/test_pricing.py::test_discount_rate_partitions[EP-D-E2-premium] PASSED [ 52%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3694721Z tests/test_pricing.py::test_discount_rate_partitions[EP-D-E2-coupon] PASSED [ 53%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3703615Z tests/test_pricing.py::test_discount_rate_partitions[EP-D-E2-none] PASSED [ 54%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3712744Z tests/test_pricing.py::test_discount_rate_partitions[EP-D-E3-premium] PASSED [ 55%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3721960Z tests/test_pricing.py::test_discount_rate_partitions[EP-D-E3-coupon] PASSED [ 56%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3730850Z tests/test_pricing.py::test_discount_rate_partitions[EP-D-E3-none] PASSED [ 57%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3739823Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R1] PASSED [ 58%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3748732Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R2] PASSED [ 60%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3757713Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R3] PASSED [ 61%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3766711Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R4] PASSED [ 62%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3775887Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R5] PASSED [ 63%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3796196Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R6] PASSED [ 64%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3816243Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R7] PASSED [ 65%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3816874Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R8] PASSED [ 66%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3828010Z tests/test_pricing.py::test_premium_discount_threshold[BVA-D-9999] PASSED [ 67%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3836688Z tests/test_pricing.py::test_premium_discount_threshold[BVA-D-10000] PASSED [ 68%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3843389Z tests/test_pricing.py::test_premium_discount_threshold[BVA-D-10001] PASSED [ 69%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3852482Z tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E4-premium] PASSED [ 70%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3861348Z tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E4-express] PASSED [ 71%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3870222Z tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E4-standard] PASSED [ 72%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3879204Z tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E5-premium-express] PASSED [ 73%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3888050Z tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E5-standard] PASSED [ 74%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.3974456Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S1] FAILED  [ 75%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4033617Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S2] FAILED  [ 76%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4090044Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S3] FAILED  [ 77%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4186238Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S4] FAILED  [ 78%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4216044Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S5] PASSED  [ 80%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4216741Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S6] PASSED  [ 81%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4236258Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S7] PASSED  [ 82%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4236886Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S8] PASSED  [ 83%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4256298Z tests/test_pricing.py::test_free_shipping_threshold[BVA-S-14999] PASSED  [ 84%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4327282Z tests/test_pricing.py::test_free_shipping_threshold[BVA-S-15000] FAILED  [ 85%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4336092Z tests/test_pricing.py::test_free_shipping_threshold[BVA-S-15001] PASSED  [ 86%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4345986Z tests/test_pricing.py::test_order_total_expected_values[TOT-0] PASSED    [ 87%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4355079Z tests/test_pricing.py::test_order_total_expected_values[TOT-1999-C] PASSED [ 88%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4364209Z tests/test_pricing.py::test_order_total_expected_values[TOT-9999-P] PASSED [ 89%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4373361Z tests/test_pricing.py::test_order_total_expected_values[TOT-10000-P] PASSED [ 90%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4382394Z tests/test_pricing.py::test_order_total_expected_values[TOT-10001-PC] PASSED [ 91%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4394653Z tests/test_pricing.py::test_order_total_expected_values[TOT-10000-C] PASSED [ 92%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4403880Z tests/test_pricing.py::test_order_total_expected_values[TOT-10000] PASSED [ 93%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4413129Z tests/test_pricing.py::test_order_total_expected_values[TOT-14999-E] PASSED [ 94%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4422087Z tests/test_pricing.py::test_order_total_expected_values[TOT-14999-PE] PASSED [ 95%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4480792Z tests/test_pricing.py::test_order_total_expected_values[TOT-15000-P] FAILED [ 96%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4538581Z tests/test_pricing.py::test_order_total_expected_values[TOT-15000-CE] FAILED [ 97%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4546307Z tests/test_starter.py::test_standard_shipping PASSED                     [ 98%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4795369Z tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4796501Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4796973Z =================================== FAILURES ===================================
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4816476Z __________________ test_shipping_fee_decision_table[DT-S-S1] ___________________
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4830114Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4830864Z subtotal = 15000, premium = True, express = True, expected = 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4831292Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4831556Z     @pytest.mark.req("P5")
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4832054Z     @pytest.mark.parametrize("subtotal,premium,express,expected", [
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4832607Z         pytest.param(15000, T, T, 0, id="DT-S-S1"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4833069Z         pytest.param(15000, T, F, 0, id="DT-S-S2"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4833525Z         pytest.param(15000, F, T, 0, id="DT-S-S3"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4833974Z         pytest.param(15000, F, F, 0, id="DT-S-S4"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4834443Z         pytest.param(14999, T, T, 500, id="DT-S-S5"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4834920Z         pytest.param(14999, T, F, 500, id="DT-S-S6"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4835388Z         pytest.param(14999, F, T, 1500, id="DT-S-S7"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4836005Z         pytest.param(14999, F, F, 1000, id="DT-S-S8"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4836426Z     ])
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4836898Z     def test_shipping_fee_decision_table(subtotal, premium, express, expected):
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4837522Z >       assert shipping_fee(subtotal, premium, express) == expected
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4838013Z E       assert 500 == 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4838421Z E        +  where 500 = shipping_fee(15000, True, True)
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4838768Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4839029Z tests/test_pricing.py:149: AssertionError
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4839548Z __________________ test_shipping_fee_decision_table[DT-S-S2] ___________________
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4839981Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4840285Z subtotal = 15000, premium = True, express = False, expected = 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4840692Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4840942Z     @pytest.mark.req("P5")
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4841423Z     @pytest.mark.parametrize("subtotal,premium,express,expected", [
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4841954Z         pytest.param(15000, T, T, 0, id="DT-S-S1"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4842412Z         pytest.param(15000, T, F, 0, id="DT-S-S2"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4842878Z         pytest.param(15000, F, T, 0, id="DT-S-S3"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4843348Z         pytest.param(15000, F, F, 0, id="DT-S-S4"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4843804Z         pytest.param(14999, T, T, 500, id="DT-S-S5"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4844264Z         pytest.param(14999, T, F, 500, id="DT-S-S6"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4844723Z         pytest.param(14999, F, T, 1500, id="DT-S-S7"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4845189Z         pytest.param(14999, F, F, 1000, id="DT-S-S8"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4845730Z     ])
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4846190Z     def test_shipping_fee_decision_table(subtotal, premium, express, expected):
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4846803Z >       assert shipping_fee(subtotal, premium, express) == expected
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4847719Z E       assert 500 == 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4848121Z E        +  where 500 = shipping_fee(15000, True, False)
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4848467Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4848728Z tests/test_pricing.py:149: AssertionError
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4849244Z __________________ test_shipping_fee_decision_table[DT-S-S3] ___________________
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4849893Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4850191Z subtotal = 15000, premium = False, express = True, expected = 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4850583Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4850826Z     @pytest.mark.req("P5")
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4851300Z     @pytest.mark.parametrize("subtotal,premium,express,expected", [
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4851823Z         pytest.param(15000, T, T, 0, id="DT-S-S1"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4852269Z         pytest.param(15000, T, F, 0, id="DT-S-S2"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4852715Z         pytest.param(15000, F, T, 0, id="DT-S-S3"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4853159Z         pytest.param(15000, F, F, 0, id="DT-S-S4"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4853630Z         pytest.param(14999, T, T, 500, id="DT-S-S5"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4854084Z         pytest.param(14999, T, F, 500, id="DT-S-S6"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4854551Z         pytest.param(14999, F, T, 1500, id="DT-S-S7"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4855009Z         pytest.param(14999, F, F, 1000, id="DT-S-S8"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4855428Z     ])
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4855992Z     def test_shipping_fee_decision_table(subtotal, premium, express, expected):
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4856589Z >       assert shipping_fee(subtotal, premium, express) == expected
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4857075Z E       assert 1500 == 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4857475Z E        +  where 1500 = shipping_fee(15000, False, True)
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4857817Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4858066Z tests/test_pricing.py:149: AssertionError
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4858575Z __________________ test_shipping_fee_decision_table[DT-S-S4] ___________________
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4858993Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4859424Z subtotal = 15000, premium = False, express = False, expected = 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4859892Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4860175Z     @pytest.mark.req("P5")
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4860646Z     @pytest.mark.parametrize("subtotal,premium,express,expected", [
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4861163Z         pytest.param(15000, T, T, 0, id="DT-S-S1"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4861624Z         pytest.param(15000, T, F, 0, id="DT-S-S2"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4862068Z         pytest.param(15000, F, T, 0, id="DT-S-S3"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4862522Z         pytest.param(15000, F, F, 0, id="DT-S-S4"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4862970Z         pytest.param(14999, T, T, 500, id="DT-S-S5"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4863429Z         pytest.param(14999, T, F, 500, id="DT-S-S6"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4863884Z         pytest.param(14999, F, T, 1500, id="DT-S-S7"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4864347Z         pytest.param(14999, F, F, 1000, id="DT-S-S8"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4864757Z     ])
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4865208Z     def test_shipping_fee_decision_table(subtotal, premium, express, expected):
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4865934Z >       assert shipping_fee(subtotal, premium, express) == expected
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4866420Z E       assert 1000 == 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4866827Z E        +  where 1000 = shipping_fee(15000, False, False)
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4867174Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4867428Z tests/test_pricing.py:149: AssertionError
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4867948Z __________________ test_free_shipping_threshold[BVA-S-15000] ___________________
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4868374Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4868605Z subtotal = 15000, expected = 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4868902Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4869141Z     @pytest.mark.req("P5")
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4869563Z     @pytest.mark.parametrize("subtotal,expected", [
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4870144Z         pytest.param(14999, 1000, id="BVA-S-14999"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4870598Z         pytest.param(15000, 0, id="BVA-S-15000"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4871039Z         pytest.param(15001, 0, id="BVA-S-15001"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4871446Z     ])
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4871832Z     def test_free_shipping_threshold(subtotal, expected):
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4872546Z >       assert shipping_fee(subtotal, False, False) == expected
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4873015Z E       assert 1000 == 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4873416Z E        +  where 1000 = shipping_fee(15000, False, False)
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4873765Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4874021Z tests/test_pricing.py:161: AssertionError
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4874533Z ________________ test_order_total_expected_values[TOT-15000-P] _________________
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4875090Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4875390Z subtotal = 15000, premium = True, coupon = False, express = False
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4875982Z expected = 12750
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4876242Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4876480Z     @pytest.mark.req("P6")
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4876988Z     @pytest.mark.parametrize("subtotal,premium,coupon,express,expected", [
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4877548Z         pytest.param(0, F, F, F, 1000, id="TOT-0"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4878027Z         pytest.param(1999, F, T, F, 2900, id="TOT-1999-C"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4878514Z         pytest.param(9999, T, F, F, 9500, id="TOT-9999-P"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4879154Z         pytest.param(10000, T, F, F, 9000, id="TOT-10000-P"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4887041Z         pytest.param(10001, T, T, F, 9001, id="TOT-10001-PC"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4887616Z         pytest.param(10000, F, T, F, 10500, id="TOT-10000-C"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4888119Z         pytest.param(10000, F, F, F, 11000, id="TOT-10000"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4888637Z         pytest.param(14999, F, F, T, 16499, id="TOT-14999-E"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4889137Z         pytest.param(14999, T, F, T, 13250, id="TOT-14999-PE"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4889637Z         pytest.param(15000, T, F, F, 12750, id="TOT-15000-P"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4890161Z         pytest.param(15000, F, T, T, 14250, id="TOT-15000-CE"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4890601Z     ])
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4891077Z     def test_order_total_expected_values(subtotal, premium, coupon, express, expected):
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4891719Z >       assert order_total(subtotal, premium, coupon, express) == expected
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4892222Z E       assert 13250 == 12750
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4892649Z E        +  where 13250 = order_total(15000, True, False, False)
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4893018Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4893274Z tests/test_pricing.py:182: AssertionError
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4893848Z ________________ test_order_total_expected_values[TOT-15000-CE] ________________
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4894281Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4894585Z subtotal = 15000, premium = False, coupon = True, express = True
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4895056Z expected = 14250
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4895307Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4895545Z     @pytest.mark.req("P6")
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4897960Z     @pytest.mark.parametrize("subtotal,premium,coupon,express,expected", [
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4898522Z         pytest.param(0, F, F, F, 1000, id="TOT-0"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4898973Z         pytest.param(1999, F, T, F, 2900, id="TOT-1999-C"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4899434Z         pytest.param(9999, T, F, F, 9500, id="TOT-9999-P"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4899905Z         pytest.param(10000, T, F, F, 9000, id="TOT-10000-P"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4900373Z         pytest.param(10001, T, T, F, 9001, id="TOT-10001-PC"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4900845Z         pytest.param(10000, F, T, F, 10500, id="TOT-10000-C"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4901315Z         pytest.param(10000, F, F, F, 11000, id="TOT-10000"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4901775Z         pytest.param(14999, F, F, T, 16499, id="TOT-14999-E"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4902246Z         pytest.param(14999, T, F, T, 13250, id="TOT-14999-PE"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4902719Z         pytest.param(15000, T, F, F, 12750, id="TOT-15000-P"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4903184Z         pytest.param(15000, F, T, T, 14250, id="TOT-15000-CE"),
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4903600Z     ])
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4904038Z     def test_order_total_expected_values(subtotal, premium, coupon, express, expected):
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4904652Z >       assert order_total(subtotal, premium, coupon, express) == expected
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4905123Z E       assert 15750 == 14250
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4905890Z E        +  where 15750 = order_total(15000, False, True, True)
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4906227Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4906448Z tests/test_pricing.py:182: AssertionError
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4907073Z ================================ tests coverage ================================
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4907628Z _______________ coverage: platform linux, python 3.12.16-final-0 _______________
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4908189Z 
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4908472Z Name                    Stmts   Miss Branch BrPart  Cover   Missing
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4908971Z -------------------------------------------------------------------
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4909503Z bookstore/__init__.py       0      0      0      0   100%
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4909996Z bookstore/orders.py        27      0     10      0   100%
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4910477Z bookstore/pricing.py       23      0     16      0   100%
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4910967Z -------------------------------------------------------------------
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4911449Z TOTAL                      50      0     26      0   100%
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4911887Z Coverage XML written to file coverage.xml
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4912356Z =========================== short test summary info ============================
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4912988Z FAILED tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S1] - assert 500 == 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4913579Z  +  where 500 = shipping_fee(15000, True, True)
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4914141Z FAILED tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S2] - assert 500 == 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4914751Z  +  where 500 = shipping_fee(15000, True, False)
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4915308Z FAILED tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S3] - assert 1500 == 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4916003Z  +  where 1500 = shipping_fee(15000, False, True)
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.4916913Z FAILED tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S4] - assert 1000 == 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.5210769Z  +  where 1000 = shipping_fee(15000, False, False)
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.5211791Z FAILED tests/test_pricing.py::test_free_shipping_threshold[BVA-S-15000] - assert 1000 == 0
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.5212712Z  +  where 1000 = shipping_fee(15000, False, False)
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.5213401Z FAILED tests/test_pricing.py::test_order_total_expected_values[TOT-15000-P] - assert 13250 == 12750
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.5214069Z  +  where 13250 = order_total(15000, True, False, False)
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.5214731Z FAILED tests/test_pricing.py::test_order_total_expected_values[TOT-15000-CE] - assert 15750 == 14250
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.5215386Z  +  where 15750 = order_total(15000, False, True, True)
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.5216200Z ========================= 7 failed, 88 passed in 0.24s =========================
+test	Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml	2026-12-14T23:18:18.5499139Z ##[error]Process completed with exit code 1.
+test	Run actions/upload-artifact@v4	´╗┐2026-12-14T23:18:18.5562808Z ##[group]Run actions/upload-artifact@v4
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5563029Z with:
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5563172Z   name: coverage
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5563317Z   path: coverage.xml
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5563490Z   if-no-files-found: warn
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5563657Z   compression-level: 6
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5563815Z   overwrite: false
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5563969Z   include-hidden-files: false
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5564133Z env:
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5564315Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5564607Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5564890Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5565145Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5565401Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5565929Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.5566162Z ##[endgroup]
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.6876856Z (node:2116) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.6879097Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.7009208Z With the provided path, there will be 1 file uploaded
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.7036863Z Artifact name is valid!
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:18.7037352Z Root directory input is valid!
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:19.0533970Z Beginning upload of artifact content to blob storage
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:19.0699482Z (node:2116) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:19.4113319Z Uploaded bytes 725
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:19.4492120Z Finished uploading artifact content to blob storage!
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:19.4493033Z SHA256 digest of uploaded artifact zip is c959274f35dd1f13af9ec9096a5e215d8547c005c26ba1665a6489fde33ac133
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:19.4493780Z Finalizing artifact upload
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:19.8300145Z Artifact coverage.zip successfully finalized. Artifact ID 16819558806
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:19.8301069Z Artifact coverage has been successfully uploaded! Final size is 725 bytes. Artifact ID is 16819558806
+test	Run actions/upload-artifact@v4	2026-12-14T23:18:19.8303769Z Artifact download URL: https://github.com/hayrunisaozturk/bookstore-testing-project/actions/runs/49417910507/artifacts/16819558806
+test	Post Run actions/checkout@v4	´╗┐2026-12-14T23:18:19.8511993Z Post job cleanup.
+test	Post Run actions/checkout@v4	2026-12-14T23:18:19.9246424Z [command]/usr/bin/git version
+test	Post Run actions/checkout@v4	2026-12-14T23:18:19.9306484Z git version 2.56.1
+test	Post Run actions/checkout@v4	2026-12-14T23:18:19.9373922Z Temporarily overriding HOME='/home/runner/work/_temp/74b9fe0f-75c0-4a4c-87c3-71afd1c1b718' before making global git config changes
+test	Post Run actions/checkout@v4	2026-12-14T23:18:19.9377173Z Adding repository directory to the temporary git global config as a safe directory
+test	Post Run actions/checkout@v4	2026-12-14T23:18:19.9378220Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bookstore-testing-project/bookstore-testing-project
+test	Post Run actions/checkout@v4	2026-12-14T23:18:19.9446857Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	Post Run actions/checkout@v4	2026-12-14T23:18:19.9536136Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	Post Run actions/checkout@v4	2026-12-14T23:18:19.9935170Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	Post Run actions/checkout@v4	2026-12-14T23:18:19.9956799Z http.https://github.com/.extraheader
+test	Post Run actions/checkout@v4	2026-12-14T23:18:19.9999438Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+test	Post Run actions/checkout@v4	2026-12-14T23:18:20.0015334Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	Post Run actions/checkout@v4	2026-12-14T23:18:20.0392378Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	Post Run actions/checkout@v4	2026-12-14T23:18:20.0443474Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	Complete job	´╗┐2026-12-14T23:18:20.0850621Z Cleaning up orphan processes
+test	Complete job	2026-12-14T23:18:20.1107724Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
