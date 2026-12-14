@@ -1,0 +1,93 @@
+..............................................F.F....................... [ 75%]
+..........F............                                                  [100%]
+================================== FAILURES ===================================
+__________ test_shipping_fee_accepts_zero_and_one[BVA-ZERO-shipping] __________
+
+subtotal = 0, premium = False, express = False, expected = 1000
+
+    @pytest.mark.req("P2", "P5")
+    @pytest.mark.parametrize("subtotal,premium,express,expected", [
+        pytest.param(0, F, F, 1000, id="BVA-ZERO-shipping"),
+        pytest.param(1, F, F, 1000, id="BVA-ONE-shipping"),
+    ])
+    def test_shipping_fee_accepts_zero_and_one(subtotal, premium, express, expected):
+>       assert shipping_fee(subtotal, premium, express) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_pricing.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+subtotal = 0, premium = False, express = False
+
+    def shipping_fee(subtotal, premium, express):
+        if subtotal < 1:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore\pricing.py:15: ValueError
+_____________ test_order_total_of_zero_subtotal_is_shipping_only ______________
+
+    @pytest.mark.req("P2", "P6")
+    def test_order_total_of_zero_subtotal_is_shipping_only():
+        # BVA-ZERO-total: 0 - 0 + 1000
+>       assert order_total(0, F, F, F) == 1000
+               ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_pricing.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+bookstore\pricing.py:27: in order_total
+    return subtotal - discount + shipping_fee(subtotal, premium, express)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+subtotal = 0, premium = False, express = False
+
+    def shipping_fee(subtotal, premium, express):
+        if subtotal < 1:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore\pricing.py:15: ValueError
+___________________ test_order_total_expected_values[TOT-0] ___________________
+
+subtotal = 0, premium = False, coupon = False, express = False, expected = 1000
+
+    @pytest.mark.req("P6")
+    @pytest.mark.parametrize("subtotal,premium,coupon,express,expected", [
+        pytest.param(0, F, F, F, 1000, id="TOT-0"),
+        pytest.param(1999, F, T, F, 2900, id="TOT-1999-C"),
+        pytest.param(9999, T, F, F, 9500, id="TOT-9999-P"),
+        pytest.param(10000, T, F, F, 9000, id="TOT-10000-P"),
+        pytest.param(10001, T, T, F, 9001, id="TOT-10001-PC"),
+        pytest.param(10000, F, T, F, 10500, id="TOT-10000-C"),
+        pytest.param(10000, F, F, F, 11000, id="TOT-10000"),
+        pytest.param(14999, F, F, T, 16499, id="TOT-14999-E"),
+        pytest.param(14999, T, F, T, 13250, id="TOT-14999-PE"),
+        pytest.param(15000, T, F, F, 12750, id="TOT-15000-P"),
+        pytest.param(15000, F, T, T, 14250, id="TOT-15000-CE"),
+    ])
+    def test_order_total_expected_values(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_pricing.py:182: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+bookstore\pricing.py:27: in order_total
+    return subtotal - discount + shipping_fee(subtotal, premium, express)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+subtotal = 0, premium = False, express = False
+
+    def shipping_fee(subtotal, premium, express):
+        if subtotal < 1:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore\pricing.py:15: ValueError
+- generated xml file: C:\bookstore\bookstore_project\mutation\logs\r2_expanded_M25.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_pricing.py::test_shipping_fee_accepts_zero_and_one[BVA-ZERO-shipping]
+FAILED tests/test_pricing.py::test_order_total_of_zero_subtotal_is_shipping_only
+FAILED tests/test_pricing.py::test_order_total_expected_values[TOT-0] - Value...
+3 failed, 92 passed in 0.18s

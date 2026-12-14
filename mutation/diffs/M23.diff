@@ -1,0 +1,11 @@
+--- a/bookstore/pricing.py
++++ b/bookstore/pricing.py
+@@ -6,7 +6,7 @@
+     if premium:
+         return 10
+     if coupon:
+-        return 5
++        return 6
+     return 0
+ 
+ 

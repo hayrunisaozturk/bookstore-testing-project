@@ -1,0 +1,318 @@
+..F..FF.FFF..F..F....................................................... [ 70%]
+..............................                                           [100%]
+================================== FAILURES ===================================
+___________________ test_duplicate_order_error_has_message ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000019A31C43B00>
+
+    @pytest.mark.req("O1", "O6")
+    def test_duplicate_order_error_has_message(shop):
+>       shop.place("O1", "A", 1, 100)
+
+tests\test_error_messages.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000019A31C43B00>
+order_id = 'O1', sku = 'A', quantity = 1, unit_price = 100, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 1 or unit_price <= 0:
+>           raise ValueError('invalid order')
+E           ValueError: invalid order
+
+bookstore\orders.py:13: ValueError
+_________ test_invalid_transition_error_has_message[MSG-ship-shipped] _________
+
+shop = <bookstore.orders.Bookstore object at 0x0000019A31C48920>, event = 'ship'
+
+    @pytest.mark.req("T1", "T4")
+    @pytest.mark.parametrize("event", [
+        pytest.param("ship", id="MSG-ship-shipped"),
+        pytest.param("cancel", id="MSG-cancel-shipped"),
+    ])
+    def test_invalid_transition_error_has_message(shop, event):
+>       shop.place("O1", "A", 1, 100)
+
+tests\test_error_messages.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000019A31C48920>
+order_id = 'O1', sku = 'A', quantity = 1, unit_price = 100, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 1 or unit_price <= 0:
+>           raise ValueError('invalid order')
+E           ValueError: invalid order
+
+bookstore\orders.py:13: ValueError
+________ test_invalid_transition_error_has_message[MSG-cancel-shipped] ________
+
+shop = <bookstore.orders.Bookstore object at 0x0000019A31C49040>
+event = 'cancel'
+
+    @pytest.mark.req("T1", "T4")
+    @pytest.mark.parametrize("event", [
+        pytest.param("ship", id="MSG-ship-shipped"),
+        pytest.param("cancel", id="MSG-cancel-shipped"),
+    ])
+    def test_invalid_transition_error_has_message(shop, event):
+>       shop.place("O1", "A", 1, 100)
+
+tests\test_error_messages.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000019A31C49040>
+order_id = 'O1', sku = 'A', quantity = 1, unit_price = 100, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 1 or unit_price <= 0:
+>           raise ValueError('invalid order')
+E           ValueError: invalid order
+
+bookstore\orders.py:13: ValueError
+_____________ test_valid_order_is_placed_and_recorded[EP-U-VALID] _____________
+
+shop = <bookstore.orders.Bookstore object at 0x0000019A31C497F0>, sku = 'A'
+quantity = 1, unit_price = 1000, premium = False, total = 2000, stock_after = 4
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+>       returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_inventory.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000019A31C497F0>
+order_id = 'O1', sku = 'A', quantity = 1, unit_price = 1000, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 1 or unit_price <= 0:
+>           raise ValueError('invalid order')
+E           ValueError: invalid order
+
+bookstore\orders.py:13: ValueError
+____________ test_valid_order_is_placed_and_recorded[EP-K-EXISTS] _____________
+
+shop = <bookstore.orders.Bookstore object at 0x0000019A31C4BA70>, sku = 'B'
+quantity = 1, unit_price = 100, premium = False, total = 1100, stock_after = 19
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+>       returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_inventory.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000019A31C4BA70>
+order_id = 'O1', sku = 'B', quantity = 1, unit_price = 100, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 1 or unit_price <= 0:
+>           raise ValueError('invalid order')
+E           ValueError: invalid order
+
+bookstore\orders.py:13: ValueError
+______________ test_valid_order_is_placed_and_recorded[BVA-Q-1] _______________
+
+shop = <bookstore.orders.Bookstore object at 0x0000019A31C4A2A0>, sku = 'A'
+quantity = 1, unit_price = 100, premium = False, total = 1100, stock_after = 4
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+>       returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_inventory.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000019A31C4A2A0>
+order_id = 'O1', sku = 'A', quantity = 1, unit_price = 100, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 1 or unit_price <= 0:
+>           raise ValueError('invalid order')
+E           ValueError: invalid order
+
+bookstore\orders.py:13: ValueError
+______________ test_valid_order_is_placed_and_recorded[BVA-U-1] _______________
+
+shop = <bookstore.orders.Bookstore object at 0x0000019A31C4A900>, sku = 'A'
+quantity = 1, unit_price = 1, premium = False, total = 1001, stock_after = 4
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+>       returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_inventory.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000019A31C4A900>
+order_id = 'O1', sku = 'A', quantity = 1, unit_price = 1, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 1 or unit_price <= 0:
+>           raise ValueError('invalid order')
+E           ValueError: invalid order
+
+bookstore\orders.py:13: ValueError
+__________________ test_second_order_with_new_id_is_accepted __________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000019A324BCC50>
+
+    @pytest.mark.req("O1", "O7")
+    def test_second_order_with_new_id_is_accepted(shop):
+        """EP-I-NEW: a different ID is accepted; both orders are kept and stock adds up."""
+        shop.place("O1", "A", 2, 100)
+>       returned = shop.place("O2", "A", 1, 100)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_inventory.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000019A324BCC50>
+order_id = 'O2', sku = 'A', quantity = 1, unit_price = 100, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 1 or unit_price <= 0:
+>           raise ValueError('invalid order')
+E           ValueError: invalid order
+
+bookstore\orders.py:13: ValueError
+- generated xml file: C:\bookstore\bookstore_project\mutation\logs\r2_expanded_after_tests_M31.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_error_messages.py::test_duplicate_order_error_has_message
+FAILED tests/test_error_messages.py::test_invalid_transition_error_has_message[MSG-ship-shipped]
+FAILED tests/test_error_messages.py::test_invalid_transition_error_has_message[MSG-cancel-shipped]
+FAILED tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-U-VALID]
+FAILED tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-K-EXISTS]
+FAILED tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-Q-1]
+FAILED tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-U-1]
+FAILED tests/test_inventory.py::test_second_order_with_new_id_is_accepted - V...
+8 failed, 94 passed in 0.20s

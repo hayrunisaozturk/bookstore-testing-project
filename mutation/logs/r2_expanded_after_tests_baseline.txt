@@ -1,0 +1,4 @@
+........................................................................ [ 70%]
+..............................                                           [100%]
+- generated xml file: C:\bookstore\bookstore_project\mutation\logs\r2_expanded_after_tests_baseline.xml -
+102 passed in 0.16s

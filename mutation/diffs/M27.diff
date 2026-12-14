@@ -1,0 +1,11 @@
+--- a/bookstore/pricing.py
++++ b/bookstore/pricing.py
+@@ -14,7 +14,7 @@
+     if subtotal < 0:
+         raise ValueError('negative subtotal')
+     if subtotal >= 15000:
+-        return 0
++        return 1
+     if premium:
+         return 500
+     if express:

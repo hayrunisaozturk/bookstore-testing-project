@@ -1,0 +1,11 @@
+--- a/bookstore/pricing.py
++++ b/bookstore/pricing.py
+@@ -4,7 +4,7 @@
+     if premium and subtotal >= 10000:
+         return 15
+     if premium:
+-        return 10
++        return 11
+     if coupon:
+         return 5
+     return 0

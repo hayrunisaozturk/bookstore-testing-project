@@ -1,0 +1,28 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+__________________________ test_order_reduces_stock ___________________________
+
+    def test_order_reduces_stock():
+        shop = Bookstore({'A': 5})
+>       shop.place('O1', 'A', 2, 2000)
+
+tests\test_starter.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001E0FE648050>
+order_id = 'O1', sku = 'A', quantity = 2, unit_price = 2000, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku in self.stock or quantity <= 0 or unit_price <= 0:
+>           raise ValueError('invalid order')
+E           ValueError: invalid order
+
+bookstore\orders.py:13: ValueError
+- generated xml file: C:\bookstore\bookstore_project\mutation\logs\r2_starter_M49.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_starter.py::test_order_reduces_stock - ValueError: invalid ...
+1 failed, 1 passed in 0.10s

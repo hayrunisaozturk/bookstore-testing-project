@@ -1,0 +1,37 @@
+# command : python -m pytest flaky_demo/before/demo_order_dependent.py::test_cancel_restores_stock -p no:cacheprovider
+# date    : 2026-12-15T02:31:49
+# python  : 3.12.10 (Windows)
+# commit  : 1756acd
+# exit    : 1
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\osman\Desktop\Software Testing Project\bookstore-testing-project
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 1 item
+
+flaky_demo\before\demo_order_dependent.py F                              [100%]
+
+================================== FAILURES ===================================
+_________________________ test_cancel_restores_stock __________________________
+
+    def test_cancel_restores_stock():
+>       SHOP.cancel("O1")                    # needs order O1 from the test above
+        ^^^^^^^^^^^^^^^^^
+
+flaky_demo\before\demo_order_dependent.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000002B9944D13A0>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+>       order = self.orders[order_id]
+                ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'O1'
+
+bookstore\orders.py:29: KeyError
+=========================== short test summary info ===========================
+FAILED flaky_demo/before/demo_order_dependent.py::test_cancel_restores_stock
+============================== 1 failed in 0.04s ==============================
