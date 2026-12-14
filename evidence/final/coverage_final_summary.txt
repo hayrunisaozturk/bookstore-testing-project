@@ -1,0 +1,19 @@
+# command : python tools/coverage_summary.py evidence/final/coverage_final.xml
+# date    : 2026-12-15T02:45:57
+# python  : 3.12.10 (Windows)
+# commit  : f468414
+# exit    : 0
+
+## evidence/final/coverage_final.xml
+
+| File | Statement | Branch | Combined (terminal Cover) |
+|---|---|---|---|
+| __init__.py | n/a (0/0) | n/a (0/0) | n/a (0/0) |
+| orders.py | 27/27 = 100.0% | 10/10 = 100.0% | 37/37 = 100.0% |
+| pricing.py | 23/23 = 100.0% | 16/16 = 100.0% | 39/39 = 100.0% |
+| **TOTAL** | **50/50 = 100.0%** | **26/26 = 100.0%** | **76/76 = 100.0%** |
+
+Missed statements and branch outcomes:
+
+- none
+
