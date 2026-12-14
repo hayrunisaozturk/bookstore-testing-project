@@ -1,0 +1,24 @@
+{
+  "description": "Frozen list of single-change mutants for the corrected code (tag corrected-baseline). One mutation is applied at a time and the file is restored after every run. Operators: ROR = relational operator replacement, AOR = arithmetic operator replacement, LCR = logical connector replacement, BOOL = Boolean negation, CRP = constant replacement.",
+  "mutants": [
+    {"id": "M01", "file": "bookstore/pricing.py", "line": 2,  "operator": "ROR",  "original": "subtotal < 0", "mutated": "subtotal <= 0", "note": "discount_rate: zero subtotal rejected"},
+    {"id": "M02", "file": "bookstore/pricing.py", "line": 4,  "operator": "ROR",  "original": "subtotal >= 10000", "mutated": "subtotal > 10000", "note": "re-introduces defect D1"},
+    {"id": "M03", "file": "bookstore/pricing.py", "line": 4,  "operator": "LCR",  "original": "premium and subtotal", "mutated": "premium or subtotal", "note": "15% for any subtotal >= 10000"},
+    {"id": "M04", "file": "bookstore/pricing.py", "line": 5,  "operator": "CRP",  "original": "return 15", "mutated": "return 16", "note": "premium high rate"},
+    {"id": "M05", "file": "bookstore/pricing.py", "line": 8,  "operator": "BOOL", "original": "if coupon:", "mutated": "if not coupon:", "note": "coupon logic inverted"},
+    {"id": "M06", "file": "bookstore/pricing.py", "line": 14, "operator": "ROR",  "original": "subtotal < 0", "mutated": "subtotal <= 0", "note": "shipping_fee: zero subtotal rejected"},
+    {"id": "M07", "file": "bookstore/pricing.py", "line": 16, "operator": "ROR",  "original": "subtotal >= 15000", "mutated": "subtotal > 15000", "note": "free-shipping boundary"},
+    {"id": "M08", "file": "bookstore/pricing.py", "line": 19, "operator": "CRP",  "original": "return 500", "mutated": "return 600", "note": "premium shipping fee"},
+    {"id": "M09", "file": "bookstore/pricing.py", "line": 20, "operator": "BOOL", "original": "if express:", "mutated": "if not express:", "note": "express logic inverted"},
+    {"id": "M10", "file": "bookstore/pricing.py", "line": 26, "operator": "AOR",  "original": "// 100", "mutated": "/ 100", "note": "discount no longer rounded down"},
+    {"id": "M11", "file": "bookstore/pricing.py", "line": 27, "operator": "AOR",  "original": "subtotal - discount", "mutated": "subtotal + discount", "note": "discount added instead of subtracted"},
+    {"id": "M12", "file": "bookstore/orders.py",  "line": 12, "operator": "ROR",  "original": "quantity <= 0", "mutated": "quantity < 0", "note": "zero quantity accepted"},
+    {"id": "M13", "file": "bookstore/orders.py",  "line": 12, "operator": "ROR",  "original": "unit_price <= 0", "mutated": "unit_price < 0", "note": "zero unit price accepted"},
+    {"id": "M14", "file": "bookstore/orders.py",  "line": 12, "operator": "CRP",  "original": "quantity <= 0", "mutated": "quantity < 1", "note": "equivalent candidate: identical for integer quantities"},
+    {"id": "M15", "file": "bookstore/orders.py",  "line": 14, "operator": "ROR",  "original": "quantity > self.stock[sku]", "mutated": "quantity >= self.stock[sku]", "note": "re-introduces defect D2"},
+    {"id": "M16", "file": "bookstore/orders.py",  "line": 17, "operator": "AOR",  "original": "-= quantity", "mutated": "+= quantity", "note": "stock increased by an order"},
+    {"id": "M17", "file": "bookstore/orders.py",  "line": 24, "operator": "ROR",  "original": "!= 'PLACED'", "mutated": "== 'PLACED'", "note": "ship: guard inverted"},
+    {"id": "M18", "file": "bookstore/orders.py",  "line": 30, "operator": "ROR",  "original": "!= 'PLACED'", "mutated": "== 'PLACED'", "note": "cancel: guard inverted"},
+    {"id": "M19", "file": "bookstore/orders.py",  "line": 32, "operator": "AOR",  "original": "+= order['quantity']", "mutated": "-= order['quantity']", "note": "cancel removes stock instead of restoring it"}
+  ]
+}
