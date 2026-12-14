@@ -1,0 +1,11 @@
+--- a/bookstore/orders.py
++++ b/bookstore/orders.py
+@@ -21,7 +21,7 @@
+ 
+     def ship(self, order_id):
+         order = self.orders[order_id]
+-        if order['status'] != 'PLACED':
++        if order['status'] == 'PLACED':
+             raise ValueError('invalid transition')
+         order['status'] = 'SHIPPED'
+ 

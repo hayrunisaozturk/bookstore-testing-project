@@ -1,0 +1,33 @@
+.................F...................................................... [ 75%]
+.......................                                                  [100%]
+================================== FAILURES ===================================
+_____ test_invalid_order_raises_value_error_and_changes_nothing[BVA-U-0] ______
+
+shop = <bookstore.orders.Bookstore object at 0x0000026CE5F9BA10>
+snapshot = <function snapshot.<locals>.take at 0x0000026CE5F8A2A0>, sku = 'A'
+quantity = 1, unit_price = 0
+
+    @pytest.mark.parametrize("sku, quantity, unit_price", [
+        pytest.param("A", -1, 100, id="EP-Q-NEG", marks=pytest.mark.req("O3", "O6")),
+        pytest.param("A", -1, 100, id="BVA-Q-MINUS1", marks=pytest.mark.req("O3", "O6")),
+        pytest.param("A", 0, 100, id="BVA-Q-0", marks=pytest.mark.req("O3", "O6")),
+        pytest.param("A", 6, 100, id="EP-Q-OVER", marks=pytest.mark.req("O5", "O6")),
+        pytest.param("A", 6, 100, id="BVA-Q-STOCK+1", marks=pytest.mark.req("O5", "O6")),
+        pytest.param("A", 1, -1, id="EP-U-NEG", marks=pytest.mark.req("O4", "O6")),
+        pytest.param("A", 1, -1, id="BVA-U-MINUS1", marks=pytest.mark.req("O4", "O6")),
+        pytest.param("A", 1, 0, id="BVA-U-0", marks=pytest.mark.req("O4", "O6")),
+        pytest.param("X", 1, 100, id="EP-K-UNKNOWN", marks=pytest.mark.req("O2", "O6")),
+        pytest.param("Z", 1, 100, id="EP-K-ZERO", marks=pytest.mark.req("O5", "O6")),
+    ])
+    def test_invalid_order_raises_value_error_and_changes_nothing(shop, snapshot, sku,
+                                                                  quantity, unit_price):
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_inventory.py:75: Failed
+- generated xml file: C:\bookstore\bookstore_project\mutation\logs\r1_expanded_M13.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-U-0]
+1 failed, 94 passed in 0.17s

@@ -1,0 +1,4 @@
+........................................................................ [ 75%]
+.......................                                                  [100%]
+- generated xml file: C:\bookstore\bookstore_project\mutation\logs\r1_expanded_with_equivalence_baseline.xml -
+95 passed in 0.12s
