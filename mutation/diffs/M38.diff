@@ -1,0 +1,8 @@
+--- a/bookstore/orders.py
++++ b/bookstore/orders.py
+@@ -30,4 +30,4 @@
+         if order['status'] != 'PLACED':
+             raise ValueError('invalid transition')
+         self.stock[order['sku']] += order['quantity']
+-        order['status'] = 'CANCELLED'
++        order['status'] = ''

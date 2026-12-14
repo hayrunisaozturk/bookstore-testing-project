@@ -1,0 +1,711 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="30" skipped="0" tests="95" time="0.247" timestamp="2026-12-15T02:34:27.742652+03:00" hostname="DESKTOP-D6PUGD0"><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[EP-Q-VALID]" time="0.001"><failure message="assert 1270 == 1300">shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1DCB5760&gt;, sku = 'A'
+quantity = 3, unit_price = 100, premium = False, total = 1300, stock_after = 2
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1DCB5760&gt;
+order_id = 'O1', returned = 1270, sku = 'A', quantity = 3, total = 1300
+stock_after = 2
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+&gt;       assert returned == total
+E       assert 1270 == 1300
+
+tests\test_inventory.py:12: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[EP-U-VALID]" time="0.001"><failure message="assert 1900 == 2000">shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1F58BEF0&gt;, sku = 'A'
+quantity = 1, unit_price = 1000, premium = False, total = 2000, stock_after = 4
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1F58BEF0&gt;
+order_id = 'O1', returned = 1900, sku = 'A', quantity = 1, total = 2000
+stock_after = 4
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+&gt;       assert returned == total
+E       assert 1900 == 2000
+
+tests\test_inventory.py:12: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[EP-K-EXISTS]" time="0.000"><failure message="assert 1090 == 1100">shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1F58BC50&gt;, sku = 'B'
+quantity = 1, unit_price = 100, premium = False, total = 1100, stock_after = 19
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1F58BC50&gt;
+order_id = 'O1', returned = 1090, sku = 'B', quantity = 1, total = 1100
+stock_after = 19
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+&gt;       assert returned == total
+E       assert 1090 == 1100
+
+tests\test_inventory.py:12: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[BVA-Q-1]" time="0.000"><failure message="assert 1090 == 1100">shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1F53CE30&gt;, sku = 'A'
+quantity = 1, unit_price = 100, premium = False, total = 1100, stock_after = 4
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1F53CE30&gt;
+order_id = 'O1', returned = 1090, sku = 'A', quantity = 1, total = 1100
+stock_after = 4
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+&gt;       assert returned == total
+E       assert 1090 == 1100
+
+tests\test_inventory.py:12: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[BVA-Q-STOCK-1]" time="0.000"><failure message="assert 1360 == 1400">shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1F53D3D0&gt;, sku = 'A'
+quantity = 4, unit_price = 100, premium = False, total = 1400, stock_after = 1
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1F53D3D0&gt;
+order_id = 'O1', returned = 1360, sku = 'A', quantity = 4, total = 1400
+stock_after = 1
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+&gt;       assert returned == total
+E       assert 1360 == 1400
+
+tests\test_inventory.py:12: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[BVA-Q-STOCK]" time="0.000"><failure message="assert 1450 == 1500">shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1F53DDF0&gt;, sku = 'A'
+quantity = 5, unit_price = 100, premium = False, total = 1500, stock_after = 0
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1F53DDF0&gt;
+order_id = 'O1', returned = 1450, sku = 'A', quantity = 5, total = 1500
+stock_after = 0
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+&gt;       assert returned == total
+E       assert 1450 == 1500
+
+tests\test_inventory.py:12: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[BVA-U-1]" time="0.000" /><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[EP-ORDER-BASIC]" time="0.000"><failure message="assert 2800 == 3000">shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1F53F350&gt;, sku = 'A'
+quantity = 2, unit_price = 1000, premium = False, total = 3000, stock_after = 3
+
+    @pytest.mark.parametrize("sku, quantity, unit_price, premium, total, stock_after", [
+        # EP valid classes
+        pytest.param("A", 3, 100, False, 1300, 2, id="EP-Q-VALID",
+                     marks=pytest.mark.req("O3", "O5", "O7")),
+        pytest.param("A", 1, 1000, False, 2000, 4, id="EP-U-VALID",
+                     marks=pytest.mark.req("O4", "O7")),
+        pytest.param("B", 1, 100, False, 1100, 19, id="EP-K-EXISTS",
+                     marks=pytest.mark.req("O2", "O7")),
+        # BVA valid values (stock A = 5)
+        pytest.param("A", 1, 100, False, 1100, 4, id="BVA-Q-1",
+                     marks=pytest.mark.req("O3", "O7")),
+        pytest.param("A", 4, 100, False, 1400, 1, id="BVA-Q-STOCK-1",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 5, 100, False, 1500, 0, id="BVA-Q-STOCK",
+                     marks=pytest.mark.req("O5", "O7")),
+        pytest.param("A", 1, 1, False, 1001, 4, id="BVA-U-1",
+                     marks=pytest.mark.req("O4", "O7")),
+        # Integration rows: total is calculated through order_total
+        pytest.param("A", 2, 1000, False, 3000, 3, id="EP-ORDER-BASIC",
+                     marks=pytest.mark.req("O7", "P5", "P6")),
+        pytest.param("B", 2, 5000, True, 9000, 18, id="EP-ORDER-PREMIUM-10000",
+                     marks=pytest.mark.req("O7", "P3", "P6")),
+    ])
+    def test_valid_order_is_placed_and_recorded(shop, sku, quantity, unit_price, premium,
+                                                total, stock_after):
+        returned = shop.place("O1", sku, quantity, unit_price, premium=premium)
+&gt;       assert_placed(shop, "O1", returned, sku, quantity, total, stock_after)
+
+tests\test_inventory.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1F53F350&gt;
+order_id = 'O1', returned = 2800, sku = 'A', quantity = 2, total = 3000
+stock_after = 3
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+&gt;       assert returned == total
+E       assert 2800 == 3000
+
+tests\test_inventory.py:12: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_valid_order_is_placed_and_recorded[EP-ORDER-PREMIUM-10000]" time="0.000" /><testcase classname="tests.test_inventory" name="test_second_order_with_new_id_is_accepted" time="0.000"><failure message="assert 1090 == 1100">shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1F53E330&gt;
+
+    @pytest.mark.req("O1", "O7")
+    def test_second_order_with_new_id_is_accepted(shop):
+        """EP-I-NEW: a different ID is accepted; both orders are kept and stock adds up."""
+        shop.place("O1", "A", 2, 100)
+        returned = shop.place("O2", "A", 1, 100)
+&gt;       assert_placed(shop, "O2", returned, "A", 1, 1100, 2)
+
+tests\test_inventory.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1F53E330&gt;
+order_id = 'O2', returned = 1090, sku = 'A', quantity = 1, total = 1100
+stock_after = 2
+
+    def assert_placed(shop, order_id, returned, sku, quantity, total, stock_after):
+        """A successful order: return value, stored order record and new stock (O7)."""
+&gt;       assert returned == total
+E       assert 1090 == 1100
+
+tests\test_inventory.py:12: AssertionError</failure></testcase><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[EP-Q-NEG]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-MINUS1]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-0]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[EP-Q-OVER]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-STOCK+1]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[EP-U-NEG]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[BVA-U-MINUS1]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[BVA-U-0]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[EP-K-UNKNOWN]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_raises_value_error_and_changes_nothing[EP-K-ZERO]" time="0.000" /><testcase classname="tests.test_inventory" name="test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-PLACED]" time="0.000" /><testcase classname="tests.test_inventory" name="test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-SHIPPED]" time="0.000" /><testcase classname="tests.test_inventory" name="test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-CANCELLED]" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_valid_place_enters_placed_state" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_invalid_place_leaves_id_unregistered" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_unknown_order_id_raises_key_error[ST-NONE-ship]" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_unknown_order_id_raises_key_error[ST-NONE-cancel]" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_ship_placed_order" time="0.000"><failure message="AssertionError: assert {'quantity': ...'total': 2800} == {'quantity': ...'total': 3000}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;  {'total': 2800} != {'total': 3000}&#10;  Use -v to get more diff">shop = &lt;bookstore.orders.Bookstore object at 0x0000016A1FDE20C0&gt;
+
+    @pytest.mark.req("T1", "T2")
+    def test_ship_placed_order(shop):
+        """ST-PLACED-ship: PLACED -&gt; SHIPPED, stock unchanged."""
+        placed_order(shop)
+        shop.ship("O1")
+&gt;       assert shop.orders["O1"] == {"sku": "A", "quantity": 2, "total": 3000,
+                                     "status": "SHIPPED"}
+E       AssertionError: assert {'quantity': ...'total': 2800} == {'quantity': ...'total': 3000}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'total': 2800} != {'total': 3000}
+E         Use -v to get more diff
+
+tests\test_lifecycle.py:57: AssertionError</failure></testcase><testcase classname="tests.test_lifecycle" name="test_cancel_placed_order_restores_stock" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-ship]" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-cancel]" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-ship]" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-cancel]" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_sequence_place_ship_cancel" time="0.000" /><testcase classname="tests.test_lifecycle" name="test_sequence_place_cancel_cancel" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-none]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-coupon]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-none]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_rejects_negative_subtotal[EP-NEG-total-none]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_rejects_negative_subtotal[EP-NEG-total-all]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_accepts_zero_and_one[BVA-ZERO-discount-none]" time="0.000"><failure message="assert 10 == 0&#10; +  where 10 = discount_rate(0, False, False)">subtotal = 0, premium = False, coupon = False, expected = 0
+
+    @pytest.mark.req("P2", "P3")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(0, F, F, 0, id="BVA-ZERO-discount-none"),
+        pytest.param(0, T, F, 10, id="BVA-ZERO-discount-premium"),
+        pytest.param(1, T, F, 10, id="BVA-ONE-discount-premium"),
+    ])
+    def test_discount_rate_accepts_zero_and_one(subtotal, premium, coupon, expected):
+&gt;       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 0
+E        +  where 10 = discount_rate(0, False, False)
+
+tests\test_pricing.py:57: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_rate_accepts_zero_and_one[BVA-ZERO-discount-premium]" time="0.000"><failure message="assert 0 == 10&#10; +  where 0 = discount_rate(0, True, False)">subtotal = 0, premium = True, coupon = False, expected = 10
+
+    @pytest.mark.req("P2", "P3")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(0, F, F, 0, id="BVA-ZERO-discount-none"),
+        pytest.param(0, T, F, 10, id="BVA-ZERO-discount-premium"),
+        pytest.param(1, T, F, 10, id="BVA-ONE-discount-premium"),
+    ])
+    def test_discount_rate_accepts_zero_and_one(subtotal, premium, coupon, expected):
+&gt;       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 0 == 10
+E        +  where 0 = discount_rate(0, True, False)
+
+tests\test_pricing.py:57: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_rate_accepts_zero_and_one[BVA-ONE-discount-premium]" time="0.000"><failure message="assert 0 == 10&#10; +  where 0 = discount_rate(1, True, False)">subtotal = 1, premium = True, coupon = False, expected = 10
+
+    @pytest.mark.req("P2", "P3")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(0, F, F, 0, id="BVA-ZERO-discount-none"),
+        pytest.param(0, T, F, 10, id="BVA-ZERO-discount-premium"),
+        pytest.param(1, T, F, 10, id="BVA-ONE-discount-premium"),
+    ])
+    def test_discount_rate_accepts_zero_and_one(subtotal, premium, coupon, expected):
+&gt;       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 0 == 10
+E        +  where 0 = discount_rate(1, True, False)
+
+tests\test_pricing.py:57: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_shipping_fee_accepts_zero_and_one[BVA-ZERO-shipping]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_accepts_zero_and_one[BVA-ONE-shipping]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_of_zero_subtotal_is_shipping_only" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_partitions[EP-D-E2-premium]" time="0.000"><failure message="assert 0 == 10&#10; +  where 0 = discount_rate(5000, True, False)">subtotal = 5000, premium = True, coupon = False, expected = 10
+
+    @pytest.mark.req("P3")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(5000, T, F, 10, id="EP-D-E2-premium"),
+        pytest.param(5000, F, T, 5, id="EP-D-E2-coupon"),
+        pytest.param(5000, F, F, 0, id="EP-D-E2-none"),
+        pytest.param(12000, T, F, 15, id="EP-D-E3-premium"),
+        pytest.param(12000, F, T, 5, id="EP-D-E3-coupon"),
+        pytest.param(12000, F, F, 0, id="EP-D-E3-none"),
+    ])
+    def test_discount_rate_partitions(subtotal, premium, coupon, expected):
+&gt;       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 0 == 10
+E        +  where 0 = discount_rate(5000, True, False)
+
+tests\test_pricing.py:87: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_rate_partitions[EP-D-E2-coupon]" time="0.000"><failure message="assert 10 == 5&#10; +  where 10 = discount_rate(5000, False, True)">subtotal = 5000, premium = False, coupon = True, expected = 5
+
+    @pytest.mark.req("P3")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(5000, T, F, 10, id="EP-D-E2-premium"),
+        pytest.param(5000, F, T, 5, id="EP-D-E2-coupon"),
+        pytest.param(5000, F, F, 0, id="EP-D-E2-none"),
+        pytest.param(12000, T, F, 15, id="EP-D-E3-premium"),
+        pytest.param(12000, F, T, 5, id="EP-D-E3-coupon"),
+        pytest.param(12000, F, F, 0, id="EP-D-E3-none"),
+    ])
+    def test_discount_rate_partitions(subtotal, premium, coupon, expected):
+&gt;       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 5
+E        +  where 10 = discount_rate(5000, False, True)
+
+tests\test_pricing.py:87: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_rate_partitions[EP-D-E2-none]" time="0.000"><failure message="assert 10 == 0&#10; +  where 10 = discount_rate(5000, False, False)">subtotal = 5000, premium = False, coupon = False, expected = 0
+
+    @pytest.mark.req("P3")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(5000, T, F, 10, id="EP-D-E2-premium"),
+        pytest.param(5000, F, T, 5, id="EP-D-E2-coupon"),
+        pytest.param(5000, F, F, 0, id="EP-D-E2-none"),
+        pytest.param(12000, T, F, 15, id="EP-D-E3-premium"),
+        pytest.param(12000, F, T, 5, id="EP-D-E3-coupon"),
+        pytest.param(12000, F, F, 0, id="EP-D-E3-none"),
+    ])
+    def test_discount_rate_partitions(subtotal, premium, coupon, expected):
+&gt;       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 0
+E        +  where 10 = discount_rate(5000, False, False)
+
+tests\test_pricing.py:87: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_rate_partitions[EP-D-E3-premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_partitions[EP-D-E3-coupon]" time="0.001"><failure message="assert 10 == 5&#10; +  where 10 = discount_rate(12000, False, True)">subtotal = 12000, premium = False, coupon = True, expected = 5
+
+    @pytest.mark.req("P3")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(5000, T, F, 10, id="EP-D-E2-premium"),
+        pytest.param(5000, F, T, 5, id="EP-D-E2-coupon"),
+        pytest.param(5000, F, F, 0, id="EP-D-E2-none"),
+        pytest.param(12000, T, F, 15, id="EP-D-E3-premium"),
+        pytest.param(12000, F, T, 5, id="EP-D-E3-coupon"),
+        pytest.param(12000, F, F, 0, id="EP-D-E3-none"),
+    ])
+    def test_discount_rate_partitions(subtotal, premium, coupon, expected):
+&gt;       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 5
+E        +  where 10 = discount_rate(12000, False, True)
+
+tests\test_pricing.py:87: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_rate_partitions[EP-D-E3-none]" time="0.000"><failure message="assert 10 == 0&#10; +  where 10 = discount_rate(12000, False, False)">subtotal = 12000, premium = False, coupon = False, expected = 0
+
+    @pytest.mark.req("P3")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(5000, T, F, 10, id="EP-D-E2-premium"),
+        pytest.param(5000, F, T, 5, id="EP-D-E2-coupon"),
+        pytest.param(5000, F, F, 0, id="EP-D-E2-none"),
+        pytest.param(12000, T, F, 15, id="EP-D-E3-premium"),
+        pytest.param(12000, F, T, 5, id="EP-D-E3-coupon"),
+        pytest.param(12000, F, F, 0, id="EP-D-E3-none"),
+    ])
+    def test_discount_rate_partitions(subtotal, premium, coupon, expected):
+&gt;       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 0
+E        +  where 10 = discount_rate(12000, False, False)
+
+tests\test_pricing.py:87: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R1]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R2]" time="0.000" /><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R3]" time="0.000"><failure message="assert 10 == 5&#10; +  where 10 = discount_rate(10000, False, True)">subtotal = 10000, premium = False, coupon = True, expected = 5
+
+    @pytest.mark.req("P3", "P4")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(10000, T, T, 15, id="DT-D-R1"),
+        pytest.param(10000, T, F, 15, id="DT-D-R2"),
+        pytest.param(10000, F, T, 5, id="DT-D-R3"),
+        pytest.param(10000, F, F, 0, id="DT-D-R4"),
+        pytest.param(9999, T, T, 10, id="DT-D-R5"),
+        pytest.param(9999, T, F, 10, id="DT-D-R6"),
+        pytest.param(9999, F, T, 5, id="DT-D-R7"),
+        pytest.param(9999, F, F, 0, id="DT-D-R8"),
+    ])
+    def test_discount_rate_decision_table(subtotal, premium, coupon, expected):
+&gt;       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 5
+E        +  where 10 = discount_rate(10000, False, True)
+
+tests\test_pricing.py:105: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R4]" time="0.000"><failure message="assert 10 == 0&#10; +  where 10 = discount_rate(10000, False, False)">subtotal = 10000, premium = False, coupon = False, expected = 0
+
+    @pytest.mark.req("P3", "P4")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(10000, T, T, 15, id="DT-D-R1"),
+        pytest.param(10000, T, F, 15, id="DT-D-R2"),
+        pytest.param(10000, F, T, 5, id="DT-D-R3"),
+        pytest.param(10000, F, F, 0, id="DT-D-R4"),
+        pytest.param(9999, T, T, 10, id="DT-D-R5"),
+        pytest.param(9999, T, F, 10, id="DT-D-R6"),
+        pytest.param(9999, F, T, 5, id="DT-D-R7"),
+        pytest.param(9999, F, F, 0, id="DT-D-R8"),
+    ])
+    def test_discount_rate_decision_table(subtotal, premium, coupon, expected):
+&gt;       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 0
+E        +  where 10 = discount_rate(10000, False, False)
+
+tests\test_pricing.py:105: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R5]" time="0.000"><failure message="assert 5 == 10&#10; +  where 5 = discount_rate(9999, True, True)">subtotal = 9999, premium = True, coupon = True, expected = 10
+
+    @pytest.mark.req("P3", "P4")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(10000, T, T, 15, id="DT-D-R1"),
+        pytest.param(10000, T, F, 15, id="DT-D-R2"),
+        pytest.param(10000, F, T, 5, id="DT-D-R3"),
+        pytest.param(10000, F, F, 0, id="DT-D-R4"),
+        pytest.param(9999, T, T, 10, id="DT-D-R5"),
+        pytest.param(9999, T, F, 10, id="DT-D-R6"),
+        pytest.param(9999, F, T, 5, id="DT-D-R7"),
+        pytest.param(9999, F, F, 0, id="DT-D-R8"),
+    ])
+    def test_discount_rate_decision_table(subtotal, premium, coupon, expected):
+&gt;       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 5 == 10
+E        +  where 5 = discount_rate(9999, True, True)
+
+tests\test_pricing.py:105: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R6]" time="0.000"><failure message="assert 0 == 10&#10; +  where 0 = discount_rate(9999, True, False)">subtotal = 9999, premium = True, coupon = False, expected = 10
+
+    @pytest.mark.req("P3", "P4")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(10000, T, T, 15, id="DT-D-R1"),
+        pytest.param(10000, T, F, 15, id="DT-D-R2"),
+        pytest.param(10000, F, T, 5, id="DT-D-R3"),
+        pytest.param(10000, F, F, 0, id="DT-D-R4"),
+        pytest.param(9999, T, T, 10, id="DT-D-R5"),
+        pytest.param(9999, T, F, 10, id="DT-D-R6"),
+        pytest.param(9999, F, T, 5, id="DT-D-R7"),
+        pytest.param(9999, F, F, 0, id="DT-D-R8"),
+    ])
+    def test_discount_rate_decision_table(subtotal, premium, coupon, expected):
+&gt;       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 0 == 10
+E        +  where 0 = discount_rate(9999, True, False)
+
+tests\test_pricing.py:105: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R7]" time="0.000"><failure message="assert 10 == 5&#10; +  where 10 = discount_rate(9999, False, True)">subtotal = 9999, premium = False, coupon = True, expected = 5
+
+    @pytest.mark.req("P3", "P4")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(10000, T, T, 15, id="DT-D-R1"),
+        pytest.param(10000, T, F, 15, id="DT-D-R2"),
+        pytest.param(10000, F, T, 5, id="DT-D-R3"),
+        pytest.param(10000, F, F, 0, id="DT-D-R4"),
+        pytest.param(9999, T, T, 10, id="DT-D-R5"),
+        pytest.param(9999, T, F, 10, id="DT-D-R6"),
+        pytest.param(9999, F, T, 5, id="DT-D-R7"),
+        pytest.param(9999, F, F, 0, id="DT-D-R8"),
+    ])
+    def test_discount_rate_decision_table(subtotal, premium, coupon, expected):
+&gt;       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 5
+E        +  where 10 = discount_rate(9999, False, True)
+
+tests\test_pricing.py:105: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_discount_rate_decision_table[DT-D-R8]" time="0.000"><failure message="assert 10 == 0&#10; +  where 10 = discount_rate(9999, False, False)">subtotal = 9999, premium = False, coupon = False, expected = 0
+
+    @pytest.mark.req("P3", "P4")
+    @pytest.mark.parametrize("subtotal,premium,coupon,expected", [
+        pytest.param(10000, T, T, 15, id="DT-D-R1"),
+        pytest.param(10000, T, F, 15, id="DT-D-R2"),
+        pytest.param(10000, F, T, 5, id="DT-D-R3"),
+        pytest.param(10000, F, F, 0, id="DT-D-R4"),
+        pytest.param(9999, T, T, 10, id="DT-D-R5"),
+        pytest.param(9999, T, F, 10, id="DT-D-R6"),
+        pytest.param(9999, F, T, 5, id="DT-D-R7"),
+        pytest.param(9999, F, F, 0, id="DT-D-R8"),
+    ])
+    def test_discount_rate_decision_table(subtotal, premium, coupon, expected):
+&gt;       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 0
+E        +  where 10 = discount_rate(9999, False, False)
+
+tests\test_pricing.py:105: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_premium_discount_threshold[BVA-D-9999]" time="0.000"><failure message="assert 0 == 10&#10; +  where 0 = discount_rate(9999, True, False)">subtotal = 9999, expected = 10
+
+    @pytest.mark.req("P3")
+    @pytest.mark.parametrize("subtotal,expected", [
+        pytest.param(9999, 10, id="BVA-D-9999"),
+        pytest.param(10000, 15, id="BVA-D-10000"),
+        pytest.param(10001, 15, id="BVA-D-10001"),
+    ])
+    def test_premium_discount_threshold(subtotal, expected):
+&gt;       assert discount_rate(subtotal, True, False) == expected
+E       assert 0 == 10
+E        +  where 0 = discount_rate(9999, True, False)
+
+tests\test_pricing.py:117: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_premium_discount_threshold[BVA-D-10000]" time="0.000" /><testcase classname="tests.test_pricing" name="test_premium_discount_threshold[BVA-D-10001]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partitions[EP-S-E4-premium]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partitions[EP-S-E4-express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partitions[EP-S-E4-standard]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partitions[EP-S-E5-premium-express]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_partitions[EP-S-E5-standard]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S1]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S2]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S3]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S4]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S5]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S6]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S7]" time="0.000" /><testcase classname="tests.test_pricing" name="test_shipping_fee_decision_table[DT-S-S8]" time="0.000" /><testcase classname="tests.test_pricing" name="test_free_shipping_threshold[BVA-S-14999]" time="0.000" /><testcase classname="tests.test_pricing" name="test_free_shipping_threshold[BVA-S-15000]" time="0.000" /><testcase classname="tests.test_pricing" name="test_free_shipping_threshold[BVA-S-15001]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-0]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-1999-C]" time="0.000"><failure message="assert 2800 == 2900&#10; +  where 2800 = order_total(1999, False, True, False)">subtotal = 1999, premium = False, coupon = True, express = False
+expected = 2900
+
+    @pytest.mark.req("P6")
+    @pytest.mark.parametrize("subtotal,premium,coupon,express,expected", [
+        pytest.param(0, F, F, F, 1000, id="TOT-0"),
+        pytest.param(1999, F, T, F, 2900, id="TOT-1999-C"),
+        pytest.param(9999, T, F, F, 9500, id="TOT-9999-P"),
+        pytest.param(10000, T, F, F, 9000, id="TOT-10000-P"),
+        pytest.param(10001, T, T, F, 9001, id="TOT-10001-PC"),
+        pytest.param(10000, F, T, F, 10500, id="TOT-10000-C"),
+        pytest.param(10000, F, F, F, 11000, id="TOT-10000"),
+        pytest.param(14999, F, F, T, 16499, id="TOT-14999-E"),
+        pytest.param(14999, T, F, T, 13250, id="TOT-14999-PE"),
+        pytest.param(15000, T, F, F, 12750, id="TOT-15000-P"),
+        pytest.param(15000, F, T, T, 14250, id="TOT-15000-CE"),
+    ])
+    def test_order_total_expected_values(subtotal, premium, coupon, express, expected):
+&gt;       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 2800 == 2900
+E        +  where 2800 = order_total(1999, False, True, False)
+
+tests\test_pricing.py:182: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-9999-P]" time="0.000"><failure message="assert 10499 == 9500&#10; +  where 10499 = order_total(9999, True, False, False)">subtotal = 9999, premium = True, coupon = False, express = False
+expected = 9500
+
+    @pytest.mark.req("P6")
+    @pytest.mark.parametrize("subtotal,premium,coupon,express,expected", [
+        pytest.param(0, F, F, F, 1000, id="TOT-0"),
+        pytest.param(1999, F, T, F, 2900, id="TOT-1999-C"),
+        pytest.param(9999, T, F, F, 9500, id="TOT-9999-P"),
+        pytest.param(10000, T, F, F, 9000, id="TOT-10000-P"),
+        pytest.param(10001, T, T, F, 9001, id="TOT-10001-PC"),
+        pytest.param(10000, F, T, F, 10500, id="TOT-10000-C"),
+        pytest.param(10000, F, F, F, 11000, id="TOT-10000"),
+        pytest.param(14999, F, F, T, 16499, id="TOT-14999-E"),
+        pytest.param(14999, T, F, T, 13250, id="TOT-14999-PE"),
+        pytest.param(15000, T, F, F, 12750, id="TOT-15000-P"),
+        pytest.param(15000, F, T, T, 14250, id="TOT-15000-CE"),
+    ])
+    def test_order_total_expected_values(subtotal, premium, coupon, express, expected):
+&gt;       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 10499 == 9500
+E        +  where 10499 = order_total(9999, True, False, False)
+
+tests\test_pricing.py:182: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-10000-P]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-10001-PC]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-10000-C]" time="0.000"><failure message="assert 10000 == 10500&#10; +  where 10000 = order_total(10000, False, True, False)">subtotal = 10000, premium = False, coupon = True, express = False
+expected = 10500
+
+    @pytest.mark.req("P6")
+    @pytest.mark.parametrize("subtotal,premium,coupon,express,expected", [
+        pytest.param(0, F, F, F, 1000, id="TOT-0"),
+        pytest.param(1999, F, T, F, 2900, id="TOT-1999-C"),
+        pytest.param(9999, T, F, F, 9500, id="TOT-9999-P"),
+        pytest.param(10000, T, F, F, 9000, id="TOT-10000-P"),
+        pytest.param(10001, T, T, F, 9001, id="TOT-10001-PC"),
+        pytest.param(10000, F, T, F, 10500, id="TOT-10000-C"),
+        pytest.param(10000, F, F, F, 11000, id="TOT-10000"),
+        pytest.param(14999, F, F, T, 16499, id="TOT-14999-E"),
+        pytest.param(14999, T, F, T, 13250, id="TOT-14999-PE"),
+        pytest.param(15000, T, F, F, 12750, id="TOT-15000-P"),
+        pytest.param(15000, F, T, T, 14250, id="TOT-15000-CE"),
+    ])
+    def test_order_total_expected_values(subtotal, premium, coupon, express, expected):
+&gt;       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 10000 == 10500
+E        +  where 10000 = order_total(10000, False, True, False)
+
+tests\test_pricing.py:182: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-10000]" time="0.001"><failure message="assert 10000 == 11000&#10; +  where 10000 = order_total(10000, False, False, False)">subtotal = 10000, premium = False, coupon = False, express = False
+expected = 11000
+
+    @pytest.mark.req("P6")
+    @pytest.mark.parametrize("subtotal,premium,coupon,express,expected", [
+        pytest.param(0, F, F, F, 1000, id="TOT-0"),
+        pytest.param(1999, F, T, F, 2900, id="TOT-1999-C"),
+        pytest.param(9999, T, F, F, 9500, id="TOT-9999-P"),
+        pytest.param(10000, T, F, F, 9000, id="TOT-10000-P"),
+        pytest.param(10001, T, T, F, 9001, id="TOT-10001-PC"),
+        pytest.param(10000, F, T, F, 10500, id="TOT-10000-C"),
+        pytest.param(10000, F, F, F, 11000, id="TOT-10000"),
+        pytest.param(14999, F, F, T, 16499, id="TOT-14999-E"),
+        pytest.param(14999, T, F, T, 13250, id="TOT-14999-PE"),
+        pytest.param(15000, T, F, F, 12750, id="TOT-15000-P"),
+        pytest.param(15000, F, T, T, 14250, id="TOT-15000-CE"),
+    ])
+    def test_order_total_expected_values(subtotal, premium, coupon, express, expected):
+&gt;       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 10000 == 11000
+E        +  where 10000 = order_total(10000, False, False, False)
+
+tests\test_pricing.py:182: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-14999-E]" time="0.000"><failure message="assert 15000 == 16499&#10; +  where 15000 = order_total(14999, False, False, True)">subtotal = 14999, premium = False, coupon = False, express = True
+expected = 16499
+
+    @pytest.mark.req("P6")
+    @pytest.mark.parametrize("subtotal,premium,coupon,express,expected", [
+        pytest.param(0, F, F, F, 1000, id="TOT-0"),
+        pytest.param(1999, F, T, F, 2900, id="TOT-1999-C"),
+        pytest.param(9999, T, F, F, 9500, id="TOT-9999-P"),
+        pytest.param(10000, T, F, F, 9000, id="TOT-10000-P"),
+        pytest.param(10001, T, T, F, 9001, id="TOT-10001-PC"),
+        pytest.param(10000, F, T, F, 10500, id="TOT-10000-C"),
+        pytest.param(10000, F, F, F, 11000, id="TOT-10000"),
+        pytest.param(14999, F, F, T, 16499, id="TOT-14999-E"),
+        pytest.param(14999, T, F, T, 13250, id="TOT-14999-PE"),
+        pytest.param(15000, T, F, F, 12750, id="TOT-15000-P"),
+        pytest.param(15000, F, T, T, 14250, id="TOT-15000-CE"),
+    ])
+    def test_order_total_expected_values(subtotal, premium, coupon, express, expected):
+&gt;       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 15000 == 16499
+E        +  where 15000 = order_total(14999, False, False, True)
+
+tests\test_pricing.py:182: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-14999-PE]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-15000-P]" time="0.000" /><testcase classname="tests.test_pricing" name="test_order_total_expected_values[TOT-15000-CE]" time="0.000"><failure message="assert 13500 == 14250&#10; +  where 13500 = order_total(15000, False, True, True)">subtotal = 15000, premium = False, coupon = True, express = True
+expected = 14250
+
+    @pytest.mark.req("P6")
+    @pytest.mark.parametrize("subtotal,premium,coupon,express,expected", [
+        pytest.param(0, F, F, F, 1000, id="TOT-0"),
+        pytest.param(1999, F, T, F, 2900, id="TOT-1999-C"),
+        pytest.param(9999, T, F, F, 9500, id="TOT-9999-P"),
+        pytest.param(10000, T, F, F, 9000, id="TOT-10000-P"),
+        pytest.param(10001, T, T, F, 9001, id="TOT-10001-PC"),
+        pytest.param(10000, F, T, F, 10500, id="TOT-10000-C"),
+        pytest.param(10000, F, F, F, 11000, id="TOT-10000"),
+        pytest.param(14999, F, F, T, 16499, id="TOT-14999-E"),
+        pytest.param(14999, T, F, T, 13250, id="TOT-14999-PE"),
+        pytest.param(15000, T, F, F, 12750, id="TOT-15000-P"),
+        pytest.param(15000, F, T, T, 14250, id="TOT-15000-CE"),
+    ])
+    def test_order_total_expected_values(subtotal, premium, coupon, express, expected):
+&gt;       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 13500 == 14250
+E        +  where 13500 = order_total(15000, False, True, True)
+
+tests\test_pricing.py:182: AssertionError</failure></testcase><testcase classname="tests.test_starter" name="test_standard_shipping" time="0.000" /><testcase classname="tests.test_starter" name="test_order_reduces_stock" time="0.000" /></testsuite></testsuites>

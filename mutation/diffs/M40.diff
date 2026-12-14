@@ -1,0 +1,11 @@
+--- a/bookstore/pricing.py
++++ b/bookstore/pricing.py
+@@ -12,7 +12,7 @@
+ 
+ def shipping_fee(subtotal, premium, express):
+     if subtotal < 0:
+-        raise ValueError('negative subtotal')
++        raise ValueError('')
+     if subtotal >= 15000:
+         return 0
+     if premium:

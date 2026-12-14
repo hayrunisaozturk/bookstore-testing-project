@@ -1,0 +1,32 @@
+..F..................................................................... [ 70%]
+..............................                                           [100%]
+================================== FAILURES ===================================
+___________________ test_duplicate_order_error_has_message ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x00000237244A3B00>
+
+    @pytest.mark.req("O1", "O6")
+    def test_duplicate_order_error_has_message(shop):
+        shop.place("O1", "A", 1, 100)
+        with pytest.raises(ValueError) as excinfo:
+            shop.place("O1", "A", 1, 100)
+>       assert_has_message(excinfo)
+
+tests\test_error_messages.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+excinfo = <ExceptionInfo ValueError('') tblen=2>
+
+    def assert_has_message(excinfo):
+>       assert str(excinfo.value).strip() != ""
+E       AssertionError: assert '' != ''
+E        +  where '' = <built-in method strip of str object at 0x00007FF803499CA0>()
+E        +    where <built-in method strip of str object at 0x00007FF803499CA0> = ''.strip
+E        +      where '' = str(ValueError(''))
+E        +        where ValueError('') = <ExceptionInfo ValueError('') tblen=2>.value
+
+tests\test_error_messages.py:14: AssertionError
+- generated xml file: C:\bookstore\bookstore_project\mutation\logs\r2_expanded_after_tests_M41.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_error_messages.py::test_duplicate_order_error_has_message
+1 failed, 101 passed in 0.19s

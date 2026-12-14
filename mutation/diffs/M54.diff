@@ -1,0 +1,11 @@
+--- a/bookstore/orders.py
++++ b/bookstore/orders.py
+@@ -13,7 +13,7 @@
+             raise ValueError('invalid order')
+         if quantity > self.stock[sku]:
+             raise ValueError('insufficient stock')
+-        total = order_total(quantity * unit_price, premium, coupon, express)
++        total = order_total(quantity + unit_price, premium, coupon, express)
+         self.stock[sku] -= quantity
+         self.orders[order_id] = {'sku': sku, 'quantity': quantity,
+                                  'total': total, 'status': 'PLACED'}

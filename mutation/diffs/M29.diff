@@ -1,0 +1,11 @@
+--- a/bookstore/pricing.py
++++ b/bookstore/pricing.py
+@@ -19,7 +19,7 @@
+         return 500
+     if express:
+         return 1500
+-    return 1000
++    return 1001
+ 
+ 
+ def order_total(subtotal, premium, coupon, express):
