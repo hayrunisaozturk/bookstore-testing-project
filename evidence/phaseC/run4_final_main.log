@@ -1,0 +1,345 @@
+﻿test	UNKNOWN STEP	´╗┐2026-12-14T23:56:08.3974691Z Current runner version: '2.338.2'
+test	UNKNOWN STEP	2026-12-14T23:56:08.4010132Z ##[group]Runner Image Provisioner
+test	UNKNOWN STEP	2026-12-14T23:56:08.4011158Z Hosted Compute Agent
+test	UNKNOWN STEP	2026-12-14T23:56:08.4011743Z Version: 20261111.635
+test	UNKNOWN STEP	2026-12-14T23:56:08.4012431Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+test	UNKNOWN STEP	2026-12-14T23:56:08.4013788Z Build Date: 2026-11-11T01:49:01Z
+test	UNKNOWN STEP	2026-12-14T23:56:08.4015001Z Worker ID: {81a08b89-d220-42ff-b358-d45a5b725165}
+test	UNKNOWN STEP	2026-12-14T23:56:08.4016336Z Region: westus3
+test	UNKNOWN STEP	2026-12-14T23:56:08.4017375Z Cloud: Azure
+test	UNKNOWN STEP	2026-12-14T23:56:08.4018487Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:08.4020963Z ##[group]Operating System
+test	UNKNOWN STEP	2026-12-14T23:56:08.4022187Z Ubuntu
+test	UNKNOWN STEP	2026-12-14T23:56:08.4023360Z 26.04.1
+test	UNKNOWN STEP	2026-12-14T23:56:08.4024279Z LTS
+test	UNKNOWN STEP	2026-12-14T23:56:08.4025280Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:08.4026369Z ##[group]Runner Image
+test	UNKNOWN STEP	2026-12-14T23:56:08.4027496Z Image: ubuntu-26.04
+test	UNKNOWN STEP	2026-12-14T23:56:08.4028649Z Version: 20261129.15.1
+test	UNKNOWN STEP	2026-12-14T23:56:08.4030717Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+test	UNKNOWN STEP	2026-12-14T23:56:08.4033890Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+test	UNKNOWN STEP	2026-12-14T23:56:08.4035676Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:08.4037923Z ##[group]GITHUB_TOKEN Permissions
+test	UNKNOWN STEP	2026-12-14T23:56:08.4041650Z Contents: read
+test	UNKNOWN STEP	2026-12-14T23:56:08.4043124Z Metadata: read
+test	UNKNOWN STEP	2026-12-14T23:56:08.4044504Z Packages: read
+test	UNKNOWN STEP	2026-12-14T23:56:08.4045698Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:08.4048730Z Secret source: Actions
+test	UNKNOWN STEP	2026-12-14T23:56:08.4050336Z Cache mode: write
+test	UNKNOWN STEP	2026-12-14T23:56:08.4051892Z Prepare workflow directory
+test	UNKNOWN STEP	2026-12-14T23:56:08.4422186Z Prepare all required actions
+test	UNKNOWN STEP	2026-12-14T23:56:08.4489133Z Getting action download info
+test	UNKNOWN STEP	2026-12-14T23:56:08.9081211Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+test	UNKNOWN STEP	2026-12-14T23:56:09.0139571Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+test	UNKNOWN STEP	2026-12-14T23:56:09.0831532Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+test	UNKNOWN STEP	2026-12-14T23:56:09.2873962Z Complete job name: test
+test	UNKNOWN STEP	2026-12-14T23:56:09.3849130Z ##[group]Run actions/checkout@v4
+test	UNKNOWN STEP	2026-12-14T23:56:09.3850119Z with:
+test	UNKNOWN STEP	2026-12-14T23:56:09.3850717Z   repository: hayrunisaozturk/bookstore-testing-project
+test	UNKNOWN STEP	2026-12-14T23:56:09.3855006Z   token: ***
+test	UNKNOWN STEP	2026-12-14T23:56:09.3855505Z   ssh-strict: true
+test	UNKNOWN STEP	2026-12-14T23:56:09.3855995Z   ssh-user: git
+test	UNKNOWN STEP	2026-12-14T23:56:09.3856488Z   persist-credentials: true
+test	UNKNOWN STEP	2026-12-14T23:56:09.3857037Z   clean: true
+test	UNKNOWN STEP	2026-12-14T23:56:09.3857537Z   sparse-checkout-cone-mode: true
+test	UNKNOWN STEP	2026-12-14T23:56:09.3858121Z   fetch-depth: 1
+test	UNKNOWN STEP	2026-12-14T23:56:09.3858611Z   fetch-tags: false
+test	UNKNOWN STEP	2026-12-14T23:56:09.3859118Z   show-progress: true
+test	UNKNOWN STEP	2026-12-14T23:56:09.3859608Z   lfs: false
+test	UNKNOWN STEP	2026-12-14T23:56:09.3860073Z   submodules: false
+test	UNKNOWN STEP	2026-12-14T23:56:09.3860570Z   set-safe-directory: true
+test	UNKNOWN STEP	2026-12-14T23:56:09.3861137Z   allow-unsafe-pr-checkout: false
+test	UNKNOWN STEP	2026-12-14T23:56:09.3862008Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:09.7044889Z Syncing repository: hayrunisaozturk/bookstore-testing-project
+test	UNKNOWN STEP	2026-12-14T23:56:09.7054767Z ##[group]Getting Git version info
+test	UNKNOWN STEP	2026-12-14T23:56:09.7056679Z Working directory is '/home/runner/work/bookstore-testing-project/bookstore-testing-project'
+test	UNKNOWN STEP	2026-12-14T23:56:09.7059309Z [command]/usr/bin/git version
+test	UNKNOWN STEP	2026-12-14T23:56:09.7060486Z git version 2.56.1
+test	UNKNOWN STEP	2026-12-14T23:56:09.7127271Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:09.7157022Z Temporarily overriding HOME='/home/runner/work/_temp/ef5c3377-21a3-4502-977a-06304f494a7a' before making global git config changes
+test	UNKNOWN STEP	2026-12-14T23:56:09.7159823Z Adding repository directory to the temporary git global config as a safe directory
+test	UNKNOWN STEP	2026-12-14T23:56:09.7163423Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bookstore-testing-project/bookstore-testing-project
+test	UNKNOWN STEP	2026-12-14T23:56:09.7216923Z Deleting the contents of '/home/runner/work/bookstore-testing-project/bookstore-testing-project'
+test	UNKNOWN STEP	2026-12-14T23:56:09.7219487Z ##[group]Initializing the repository
+test	UNKNOWN STEP	2026-12-14T23:56:09.7221704Z [command]/usr/bin/git init /home/runner/work/bookstore-testing-project/bookstore-testing-project
+test	UNKNOWN STEP	2026-12-14T23:56:09.7378808Z hint: Using 'master' as the name for the initial branch. This default branch name
+test	UNKNOWN STEP	2026-12-14T23:56:09.7382990Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+test	UNKNOWN STEP	2026-12-14T23:56:09.7384994Z hint: to use in all of your new repositories, which will suppress this warning,
+test	UNKNOWN STEP	2026-12-14T23:56:09.7386974Z hint: call:
+test	UNKNOWN STEP	2026-12-14T23:56:09.7388054Z hint:
+test	UNKNOWN STEP	2026-12-14T23:56:09.7389575Z hint: 	git config --global init.defaultBranch <name>
+test	UNKNOWN STEP	2026-12-14T23:56:09.7406908Z hint:
+test	UNKNOWN STEP	2026-12-14T23:56:09.7408253Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+test	UNKNOWN STEP	2026-12-14T23:56:09.7410087Z hint: 'development'. The just-created branch can be renamed via this command:
+test	UNKNOWN STEP	2026-12-14T23:56:09.7411553Z hint:
+test	UNKNOWN STEP	2026-12-14T23:56:09.7412413Z hint: 	git branch -m <name>
+test	UNKNOWN STEP	2026-12-14T23:56:09.7415206Z hint:
+test	UNKNOWN STEP	2026-12-14T23:56:09.7416744Z hint: Disable this message with "git config set advice.defaultBranchName false"
+test	UNKNOWN STEP	2026-12-14T23:56:09.7419191Z Initialized empty Git repository in /home/runner/work/bookstore-testing-project/bookstore-testing-project/.git/
+test	UNKNOWN STEP	2026-12-14T23:56:09.7423672Z [command]/usr/bin/git remote add origin https://github.com/hayrunisaozturk/bookstore-testing-project
+test	UNKNOWN STEP	2026-12-14T23:56:09.7734396Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:09.7743117Z ##[group]Disabling automatic garbage collection
+test	UNKNOWN STEP	2026-12-14T23:56:09.7745657Z [command]/usr/bin/git config --local gc.auto 0
+test	UNKNOWN STEP	2026-12-14T23:56:09.7753405Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:09.7754991Z ##[group]Setting up auth
+test	UNKNOWN STEP	2026-12-14T23:56:09.7756509Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	UNKNOWN STEP	2026-12-14T23:56:09.7762049Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	UNKNOWN STEP	2026-12-14T23:56:09.8591021Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	UNKNOWN STEP	2026-12-14T23:56:09.8596949Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	UNKNOWN STEP	2026-12-14T23:56:09.8876734Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	UNKNOWN STEP	2026-12-14T23:56:09.8915612Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	UNKNOWN STEP	2026-12-14T23:56:09.9209527Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+test	UNKNOWN STEP	2026-12-14T23:56:09.9261402Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:09.9264164Z ##[group]Fetching the repository
+test	UNKNOWN STEP	2026-12-14T23:56:09.9268331Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c01010a01fed6ce5082e5d2eeb26119d6455d785:refs/remotes/origin/main
+test	UNKNOWN STEP	2026-12-14T23:56:10.7695016Z From https://github.com/hayrunisaozturk/bookstore-testing-project
+test	UNKNOWN STEP	2026-12-14T23:56:10.7706307Z  * [new ref]         c01010a01fed6ce5082e5d2eeb26119d6455d785 -> origin/main
+test	UNKNOWN STEP	2026-12-14T23:56:10.7711765Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:10.7714130Z ##[group]Determining the checkout info
+test	UNKNOWN STEP	2026-12-14T23:56:10.7716328Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:10.7717974Z [command]/usr/bin/git sparse-checkout disable
+test	UNKNOWN STEP	2026-12-14T23:56:10.7744614Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+test	UNKNOWN STEP	2026-12-14T23:56:10.7790842Z ##[group]Checking out the ref
+test	UNKNOWN STEP	2026-12-14T23:56:10.7794155Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+test	UNKNOWN STEP	2026-12-14T23:56:10.8322976Z Switched to a new branch 'main'
+test	UNKNOWN STEP	2026-12-14T23:56:10.8328867Z branch 'main' set up to track 'origin/main'.
+test	UNKNOWN STEP	2026-12-14T23:56:10.8347879Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:10.8399491Z [command]/usr/bin/git log -1 --format=%H
+test	UNKNOWN STEP	2026-12-14T23:56:10.8429489Z c01010a01fed6ce5082e5d2eeb26119d6455d785
+test	UNKNOWN STEP	2026-12-14T23:56:10.8875958Z ##[group]Run actions/setup-python@v5
+test	UNKNOWN STEP	2026-12-14T23:56:10.8877294Z with:
+test	UNKNOWN STEP	2026-12-14T23:56:10.8878201Z   python-version: 3.12
+test	UNKNOWN STEP	2026-12-14T23:56:10.8879264Z   check-latest: false
+test	UNKNOWN STEP	2026-12-14T23:56:10.8889733Z   token: ***
+test	UNKNOWN STEP	2026-12-14T23:56:10.8890726Z   update-environment: true
+test	UNKNOWN STEP	2026-12-14T23:56:10.8891878Z   allow-prereleases: false
+test	UNKNOWN STEP	2026-12-14T23:56:10.8893095Z   freethreaded: false
+test	UNKNOWN STEP	2026-12-14T23:56:10.8894097Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:11.0507608Z ##[group]Installed versions
+test	UNKNOWN STEP	2026-12-14T23:56:11.0584789Z (node:2231) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test	UNKNOWN STEP	2026-12-14T23:56:11.0596475Z Successfully set up CPython (3.12.16)
+test	UNKNOWN STEP	2026-12-14T23:56:11.0599940Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test	UNKNOWN STEP	2026-12-14T23:56:11.0655189Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:11.0843400Z ##[group]Run python -m pip install -r requirements.txt
+test	UNKNOWN STEP	2026-12-14T23:56:11.0846228Z ^[[36;1mpython -m pip install -r requirements.txt^[[0m
+test	UNKNOWN STEP	2026-12-14T23:56:11.0913795Z shell: /usr/bin/bash -e {0}
+test	UNKNOWN STEP	2026-12-14T23:56:11.0915531Z env:
+test	UNKNOWN STEP	2026-12-14T23:56:11.0917331Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-14T23:56:11.0920420Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	UNKNOWN STEP	2026-12-14T23:56:11.0923660Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-14T23:56:11.0926509Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-14T23:56:11.0929304Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-14T23:56:11.0932124Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	UNKNOWN STEP	2026-12-14T23:56:11.0934673Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:12.0637594Z Collecting pytest<9,>=8 (from -r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-12-14T23:56:12.1085208Z   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+test	UNKNOWN STEP	2026-12-14T23:56:12.1245295Z Collecting pytest-cov<8,>=5 (from -r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-12-14T23:56:12.1348034Z   Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+test	UNKNOWN STEP	2026-12-14T23:56:12.1533896Z Collecting iniconfig>=1 (from pytest<9,>=8->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-12-14T23:56:12.1637162Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+test	UNKNOWN STEP	2026-12-14T23:56:12.1864222Z Collecting packaging>=20 (from pytest<9,>=8->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-12-14T23:56:12.1973861Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+test	UNKNOWN STEP	2026-12-14T23:56:12.2164770Z Collecting pluggy<2,>=1.5 (from pytest<9,>=8->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-12-14T23:56:12.2274947Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+test	UNKNOWN STEP	2026-12-14T23:56:12.2585849Z Collecting pygments>=2.7.2 (from pytest<9,>=8->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-12-14T23:56:12.2693865Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+test	UNKNOWN STEP	2026-12-14T23:56:12.7415993Z Collecting coverage>=7.10.6 (from coverage[toml]>=7.10.6->pytest-cov<8,>=5->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-12-14T23:56:12.7510423Z   Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+test	UNKNOWN STEP	2026-12-14T23:56:12.7689336Z Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+test	UNKNOWN STEP	2026-12-14T23:56:12.8034303Z Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+test	UNKNOWN STEP	2026-12-14T23:56:12.8141279Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+test	UNKNOWN STEP	2026-12-14T23:56:12.8264194Z Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+test	UNKNOWN STEP	2026-12-14T23:56:12.8397322Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+test	UNKNOWN STEP	2026-12-14T23:56:12.8535604Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+test	UNKNOWN STEP	2026-12-14T23:56:12.8667458Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+test	UNKNOWN STEP	2026-12-14T23:56:12.8870943Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 1.3/1.3 MB 74.7 MB/s  0:00:00
+test	UNKNOWN STEP	2026-12-14T23:56:12.9758423Z Installing collected packages: pygments, pluggy, packaging, iniconfig, coverage, pytest, pytest-cov
+test	UNKNOWN STEP	2026-12-14T23:56:14.2225261Z 
+test	UNKNOWN STEP	2026-12-14T23:56:14.2239765Z Successfully installed coverage-7.18.0 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-8.4.2 pytest-cov-7.1.0
+test	UNKNOWN STEP	2026-12-14T23:56:14.2249243Z 
+test	UNKNOWN STEP	2026-12-14T23:56:14.2249749Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+test	UNKNOWN STEP	2026-12-14T23:56:14.2250646Z [notice] To update, run: pip install --upgrade pip
+test	UNKNOWN STEP	2026-12-14T23:56:14.2836016Z ##[group]Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml
+test	UNKNOWN STEP	2026-12-14T23:56:14.2836850Z ^[[36;1mpython -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml^[[0m
+test	UNKNOWN STEP	2026-12-14T23:56:14.2869965Z shell: /usr/bin/bash -e {0}
+test	UNKNOWN STEP	2026-12-14T23:56:14.2870225Z env:
+test	UNKNOWN STEP	2026-12-14T23:56:14.2870503Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-14T23:56:14.2870959Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	UNKNOWN STEP	2026-12-14T23:56:14.2871414Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-14T23:56:14.2871810Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-14T23:56:14.2872224Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-14T23:56:14.2872626Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	UNKNOWN STEP	2026-12-14T23:56:14.2873258Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:14.7193524Z ============================= test session starts ==============================
+test	UNKNOWN STEP	2026-12-14T23:56:14.7195295Z platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+test	UNKNOWN STEP	2026-12-14T23:56:14.7213580Z cachedir: .pytest_cache
+test	UNKNOWN STEP	2026-12-14T23:56:14.7219073Z rootdir: /home/runner/work/bookstore-testing-project/bookstore-testing-project
+test	UNKNOWN STEP	2026-12-14T23:56:14.7240413Z configfile: pytest.ini
+test	UNKNOWN STEP	2026-12-14T23:56:14.7241133Z testpaths: tests
+test	UNKNOWN STEP	2026-12-14T23:56:14.7263468Z plugins: cov-7.1.0
+test	UNKNOWN STEP	2026-12-14T23:56:14.8176234Z collecting ... collected 102 items
+test	UNKNOWN STEP	2026-12-14T23:56:14.8176997Z 
+test	UNKNOWN STEP	2026-12-14T23:56:14.8201938Z tests/test_error_messages.py::test_negative_subtotal_error_has_message[MSG-discount-negative] PASSED [  0%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8216762Z tests/test_error_messages.py::test_negative_subtotal_error_has_message[MSG-shipping-negative] PASSED [  1%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8230960Z tests/test_error_messages.py::test_duplicate_order_error_has_message PASSED [  2%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8245304Z tests/test_error_messages.py::test_invalid_order_error_has_message PASSED [  3%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8259269Z tests/test_error_messages.py::test_insufficient_stock_error_has_message PASSED [  4%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8300050Z tests/test_error_messages.py::test_invalid_transition_error_has_message[MSG-ship-shipped] PASSED [  5%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8302333Z tests/test_error_messages.py::test_invalid_transition_error_has_message[MSG-cancel-shipped] PASSED [  6%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8320568Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-Q-VALID] PASSED [  7%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8338403Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-U-VALID] PASSED [  8%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8355810Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-K-EXISTS] PASSED [  9%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8373229Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-Q-1] PASSED [ 10%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8390549Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-Q-STOCK-1] PASSED [ 11%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8407990Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-Q-STOCK] PASSED [ 12%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8426080Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[BVA-U-1] PASSED [ 13%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8445961Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-ORDER-BASIC] PASSED [ 14%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8463912Z tests/test_inventory.py::test_valid_order_is_placed_and_recorded[EP-ORDER-PREMIUM-10000] PASSED [ 15%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8477529Z tests/test_inventory.py::test_second_order_with_new_id_is_accepted PASSED [ 16%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8496573Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-Q-NEG] PASSED [ 17%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8513769Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-MINUS1] PASSED [ 18%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8531178Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-0] PASSED [ 19%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8548299Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-Q-OVER] PASSED [ 20%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8565116Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-Q-STOCK+1] PASSED [ 21%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8581896Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-U-NEG] PASSED [ 22%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8598883Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-U-MINUS1] PASSED [ 23%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8615792Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[BVA-U-0] PASSED [ 24%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8633121Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-K-UNKNOWN] PASSED [ 25%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8650163Z tests/test_inventory.py::test_invalid_order_raises_value_error_and_changes_nothing[EP-K-ZERO] PASSED [ 26%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8666764Z tests/test_inventory.py::test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-PLACED] PASSED [ 27%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8682698Z tests/test_inventory.py::test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-SHIPPED] PASSED [ 28%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8701207Z tests/test_inventory.py::test_duplicate_order_id_is_rejected_and_changes_nothing[EP-I-DUP-CANCELLED] PASSED [ 29%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8715231Z tests/test_lifecycle.py::test_valid_place_enters_placed_state PASSED     [ 30%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8730267Z tests/test_lifecycle.py::test_invalid_place_leaves_id_unregistered PASSED [ 31%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8746424Z tests/test_lifecycle.py::test_unknown_order_id_raises_key_error[ST-NONE-ship] PASSED [ 32%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8762449Z tests/test_lifecycle.py::test_unknown_order_id_raises_key_error[ST-NONE-cancel] PASSED [ 33%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8776350Z tests/test_lifecycle.py::test_ship_placed_order PASSED                   [ 34%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8790906Z tests/test_lifecycle.py::test_cancel_placed_order_restores_stock PASSED  [ 35%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8808732Z tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-ship] PASSED [ 36%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8825816Z tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-SHIPPED-cancel] PASSED [ 37%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8842583Z tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-ship] PASSED [ 38%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8859278Z tests/test_lifecycle.py::test_transition_from_terminal_state_is_rejected_and_changes_nothing[ST-CANCELLED-cancel] PASSED [ 39%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8873239Z tests/test_lifecycle.py::test_sequence_place_ship_cancel PASSED          [ 40%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8889502Z tests/test_lifecycle.py::test_sequence_place_cancel_cancel PASSED        [ 41%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8904574Z tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-none] PASSED [ 42%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8919176Z tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-premium] PASSED [ 43%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8934462Z tests/test_pricing.py::test_discount_rate_rejects_negative_subtotal[EP-NEG-discount-coupon] PASSED [ 44%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8967070Z tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-none] PASSED [ 45%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8974291Z tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-premium] PASSED [ 46%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.8989059Z tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[EP-NEG-shipping-express] PASSED [ 47%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9007891Z tests/test_pricing.py::test_order_total_rejects_negative_subtotal[EP-NEG-total-none] PASSED [ 48%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9021873Z tests/test_pricing.py::test_order_total_rejects_negative_subtotal[EP-NEG-total-all] PASSED [ 49%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9038646Z tests/test_pricing.py::test_discount_rate_accepts_zero_and_one[BVA-ZERO-discount-none] PASSED [ 50%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9054178Z tests/test_pricing.py::test_discount_rate_accepts_zero_and_one[BVA-ZERO-discount-premium] PASSED [ 50%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9069765Z tests/test_pricing.py::test_discount_rate_accepts_zero_and_one[BVA-ONE-discount-premium] PASSED [ 51%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9085518Z tests/test_pricing.py::test_shipping_fee_accepts_zero_and_one[BVA-ZERO-shipping] PASSED [ 52%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9101217Z tests/test_pricing.py::test_shipping_fee_accepts_zero_and_one[BVA-ONE-shipping] PASSED [ 53%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9114169Z tests/test_pricing.py::test_order_total_of_zero_subtotal_is_shipping_only PASSED [ 54%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9129836Z tests/test_pricing.py::test_discount_rate_partitions[EP-D-E2-premium] PASSED [ 55%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9145478Z tests/test_pricing.py::test_discount_rate_partitions[EP-D-E2-coupon] PASSED [ 56%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9160933Z tests/test_pricing.py::test_discount_rate_partitions[EP-D-E2-none] PASSED [ 57%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9176832Z tests/test_pricing.py::test_discount_rate_partitions[EP-D-E3-premium] PASSED [ 58%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9192206Z tests/test_pricing.py::test_discount_rate_partitions[EP-D-E3-coupon] PASSED [ 59%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9208078Z tests/test_pricing.py::test_discount_rate_partitions[EP-D-E3-none] PASSED [ 60%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9224596Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R1] PASSED [ 61%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9239961Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R2] PASSED [ 62%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9255638Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R3] PASSED [ 63%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9271226Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R4] PASSED [ 64%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9286852Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R5] PASSED [ 65%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9302605Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R6] PASSED [ 66%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9318598Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R7] PASSED [ 67%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9343858Z tests/test_pricing.py::test_discount_rate_decision_table[DT-D-R8] PASSED [ 68%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9363751Z tests/test_pricing.py::test_premium_discount_threshold[BVA-D-9999] PASSED [ 69%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9364938Z tests/test_pricing.py::test_premium_discount_threshold[BVA-D-10000] PASSED [ 70%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9378344Z tests/test_pricing.py::test_premium_discount_threshold[BVA-D-10001] PASSED [ 71%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9394262Z tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E4-premium] PASSED [ 72%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9409929Z tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E4-express] PASSED [ 73%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9425780Z tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E4-standard] PASSED [ 74%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9441563Z tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E5-premium-express] PASSED [ 75%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9457797Z tests/test_pricing.py::test_shipping_fee_partitions[EP-S-E5-standard] PASSED [ 76%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9473604Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S1] PASSED  [ 77%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9489182Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S2] PASSED  [ 78%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9504888Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S3] PASSED  [ 79%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9520476Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S4] PASSED  [ 80%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9536211Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S5] PASSED  [ 81%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9551753Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S6] PASSED  [ 82%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9567420Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S7] PASSED  [ 83%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9587758Z tests/test_pricing.py::test_shipping_fee_decision_table[DT-S-S8] PASSED  [ 84%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9602257Z tests/test_pricing.py::test_free_shipping_threshold[BVA-S-14999] PASSED  [ 85%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9616973Z tests/test_pricing.py::test_free_shipping_threshold[BVA-S-15000] PASSED  [ 86%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9631305Z tests/test_pricing.py::test_free_shipping_threshold[BVA-S-15001] PASSED  [ 87%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9647645Z tests/test_pricing.py::test_order_total_expected_values[TOT-0] PASSED    [ 88%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9663964Z tests/test_pricing.py::test_order_total_expected_values[TOT-1999-C] PASSED [ 89%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9680247Z tests/test_pricing.py::test_order_total_expected_values[TOT-9999-P] PASSED [ 90%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9696736Z tests/test_pricing.py::test_order_total_expected_values[TOT-10000-P] PASSED [ 91%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9713431Z tests/test_pricing.py::test_order_total_expected_values[TOT-10001-PC] PASSED [ 92%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9729461Z tests/test_pricing.py::test_order_total_expected_values[TOT-10000-C] PASSED [ 93%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9745579Z tests/test_pricing.py::test_order_total_expected_values[TOT-10000] PASSED [ 94%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9762059Z tests/test_pricing.py::test_order_total_expected_values[TOT-14999-E] PASSED [ 95%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9778356Z tests/test_pricing.py::test_order_total_expected_values[TOT-14999-PE] PASSED [ 96%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9794789Z tests/test_pricing.py::test_order_total_expected_values[TOT-15000-P] PASSED [ 97%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9813272Z tests/test_pricing.py::test_order_total_expected_values[TOT-15000-CE] PASSED [ 98%]
+test	UNKNOWN STEP	2026-12-14T23:56:14.9826325Z tests/test_starter.py::test_standard_shipping PASSED                     [ 99%]
+test	UNKNOWN STEP	2026-12-14T23:56:15.0403316Z tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+test	UNKNOWN STEP	2026-12-14T23:56:15.0404265Z 
+test	UNKNOWN STEP	2026-12-14T23:56:15.0404962Z ================================ tests coverage ================================
+test	UNKNOWN STEP	2026-12-14T23:56:15.0406109Z _______________ coverage: platform linux, python 3.12.16-final-0 _______________
+test	UNKNOWN STEP	2026-12-14T23:56:15.0406861Z 
+test	UNKNOWN STEP	2026-12-14T23:56:15.0407315Z Name                    Stmts   Miss Branch BrPart  Cover   Missing
+test	UNKNOWN STEP	2026-12-14T23:56:15.0408235Z -------------------------------------------------------------------
+test	UNKNOWN STEP	2026-12-14T23:56:15.0409158Z bookstore/__init__.py       0      0      0      0   100%
+test	UNKNOWN STEP	2026-12-14T23:56:15.0410043Z bookstore/orders.py        27      0     10      0   100%
+test	UNKNOWN STEP	2026-12-14T23:56:15.0410913Z bookstore/pricing.py       23      0     16      0   100%
+test	UNKNOWN STEP	2026-12-14T23:56:15.0411777Z -------------------------------------------------------------------
+test	UNKNOWN STEP	2026-12-14T23:56:15.0412622Z TOTAL                      50      0     26      0   100%
+test	UNKNOWN STEP	2026-12-14T23:56:15.0413571Z Coverage XML written to file coverage.xml
+test	UNKNOWN STEP	2026-12-14T23:56:15.0414384Z ============================= 102 passed in 0.31s ==============================
+test	UNKNOWN STEP	2026-12-14T23:56:15.0731699Z ##[group]Run actions/upload-artifact@v4
+test	UNKNOWN STEP	2026-12-14T23:56:15.0732046Z with:
+test	UNKNOWN STEP	2026-12-14T23:56:15.0732244Z   name: coverage
+test	UNKNOWN STEP	2026-12-14T23:56:15.0732459Z   path: coverage.xml
+test	UNKNOWN STEP	2026-12-14T23:56:15.0732690Z   if-no-files-found: warn
+test	UNKNOWN STEP	2026-12-14T23:56:15.0733194Z   compression-level: 6
+test	UNKNOWN STEP	2026-12-14T23:56:15.0733425Z   overwrite: false
+test	UNKNOWN STEP	2026-12-14T23:56:15.0733645Z   include-hidden-files: false
+test	UNKNOWN STEP	2026-12-14T23:56:15.0733885Z env:
+test	UNKNOWN STEP	2026-12-14T23:56:15.0734146Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-14T23:56:15.0734593Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	UNKNOWN STEP	2026-12-14T23:56:15.0735036Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-14T23:56:15.0735434Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-14T23:56:15.0735824Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-12-14T23:56:15.0736229Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	UNKNOWN STEP	2026-12-14T23:56:15.0736579Z ##[endgroup]
+test	UNKNOWN STEP	2026-12-14T23:56:15.2682192Z (node:2267) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test	UNKNOWN STEP	2026-12-14T23:56:15.2717500Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test	UNKNOWN STEP	2026-12-14T23:56:15.2933484Z With the provided path, there will be 1 file uploaded
+test	UNKNOWN STEP	2026-12-14T23:56:15.2983444Z Artifact name is valid!
+test	UNKNOWN STEP	2026-12-14T23:56:15.3023083Z Root directory input is valid!
+test	UNKNOWN STEP	2026-12-14T23:56:15.6823694Z Beginning upload of artifact content to blob storage
+test	UNKNOWN STEP	2026-12-14T23:56:15.7060318Z (node:2267) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+test	UNKNOWN STEP	2026-12-14T23:56:15.9273066Z Uploaded bytes 725
+test	UNKNOWN STEP	2026-12-14T23:56:16.0008535Z Finished uploading artifact content to blob storage!
+test	UNKNOWN STEP	2026-12-14T23:56:16.0010196Z SHA256 digest of uploaded artifact zip is 839f2436b95a61f9bcb072b6cb0c4ea9fb5264324ccdae53287e373f0d0d1bd4
+test	UNKNOWN STEP	2026-12-14T23:56:16.0011543Z Finalizing artifact upload
+test	UNKNOWN STEP	2026-12-14T23:56:16.3906881Z Artifact coverage.zip successfully finalized. Artifact ID 16824619020
+test	UNKNOWN STEP	2026-12-14T23:56:16.3908297Z Artifact coverage has been successfully uploaded! Final size is 725 bytes. Artifact ID is 16824619020
+test	UNKNOWN STEP	2026-12-14T23:56:16.3934130Z Artifact download URL: https://github.com/hayrunisaozturk/bookstore-testing-project/actions/runs/49424227293/artifacts/16824619020
+test	UNKNOWN STEP	2026-12-14T23:56:16.4177494Z Post job cleanup.
+test	UNKNOWN STEP	2026-12-14T23:56:16.5637798Z (node:2279) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test	UNKNOWN STEP	2026-12-14T23:56:16.5639576Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test	UNKNOWN STEP	2026-12-14T23:56:16.5920636Z Post job cleanup.
+test	UNKNOWN STEP	2026-12-14T23:56:16.7113466Z [command]/usr/bin/git version
+test	UNKNOWN STEP	2026-12-14T23:56:16.7233659Z git version 2.56.1
+test	UNKNOWN STEP	2026-12-14T23:56:16.7371818Z Temporarily overriding HOME='/home/runner/work/_temp/024d26de-33b4-4f42-98e7-691d3630f423' before making global git config changes
+test	UNKNOWN STEP	2026-12-14T23:56:16.7413097Z Adding repository directory to the temporary git global config as a safe directory
+test	UNKNOWN STEP	2026-12-14T23:56:16.7425993Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bookstore-testing-project/bookstore-testing-project
+test	UNKNOWN STEP	2026-12-14T23:56:16.7543615Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	UNKNOWN STEP	2026-12-14T23:56:16.7665379Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	UNKNOWN STEP	2026-12-14T23:56:16.8623497Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	UNKNOWN STEP	2026-12-14T23:56:16.8733925Z http.https://github.com/.extraheader
+test	UNKNOWN STEP	2026-12-14T23:56:16.8813895Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+test	UNKNOWN STEP	2026-12-14T23:56:16.8934469Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	UNKNOWN STEP	2026-12-14T23:56:16.9640474Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	UNKNOWN STEP	2026-12-14T23:56:16.9683697Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	UNKNOWN STEP	2026-12-14T23:56:17.0131764Z Cleaning up orphan processes
+test	UNKNOWN STEP	2026-12-14T23:56:17.0489892Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
