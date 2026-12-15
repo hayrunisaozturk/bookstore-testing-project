@@ -1,0 +1,8 @@
+# command : python -m pytest C:\Users\osman\Desktop\Software Testing Project\bookstore-testing-project\tests\test_starter.py -q -p no:cacheprovider
+# date    : 2026-12-15T15:42:04
+# python  : 3.12.10 (Windows)
+# commit  : 12fad89
+# exit    : 0
+
+..                                                                       [100%]
+2 passed in 0.01s
