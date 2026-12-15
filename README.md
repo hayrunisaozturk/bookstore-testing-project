@@ -34,6 +34,13 @@ One mutant is applied at a time and the file is restored after every run. Result
 (summary: `mutation/results/summary.md`), logs: `mutation/logs/`, diffs: `mutation/diffs/`,
 equivalence decisions: `mutation/equivalent.json`.
 
+Note: the tool uses `git diff` to make sure no mutant is left in `bookstore/`.
+When running from the submitted ZIP (no `.git` folder), first create a local snapshot:
+
+    git init
+    git add -A
+    git -c user.name=snapshot -c user.email=snapshot@example.com commit -m "snapshot"
+
 ## Flaky-test demonstration (not part of the final suite)
 
     python flaky_demo/run_repeats.py flaky_demo/before/demo_order_dependent.py
